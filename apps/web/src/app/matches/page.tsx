@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, Film, Plus, ShieldCheck } from "lucide-react"
 import { pilotBundle } from "@/lib/pilot";
 
 export const metadata = {
-  title: "Match Library — GAFFER OS",
+  title: "Match Library — TACTICA OS",
 };
 
 export default function MatchesPage() {

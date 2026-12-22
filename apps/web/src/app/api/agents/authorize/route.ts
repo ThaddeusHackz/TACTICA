@@ -10,7 +10,7 @@ export async function POST(req: NextRequest) {
   if (!body) {
     return NextResponse.json({ title: "INVALID_JSON", status: 400 }, { status: 400 });
   }
-  const { agent_id, tool_name, org_id = "org_pilot_gaffer_demo", payload = {} } = body as {
+  const { agent_id, tool_name, org_id = "org_pilot_tactica_demo", payload = {} } = body as {
     agent_id: string;
     tool_name: string;
     org_id?: string;

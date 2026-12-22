@@ -1,5 +1,5 @@
 -- =============================================================================
--- GAFFER Migration 002 — Complete 19-Role Operational Tables + pgvector + Cost Ledger
+-- TACTICA Migration 002 — Complete 19-Role Operational Tables + pgvector + Cost Ledger
 -- =============================================================================
 CREATE TABLE training_sessions (
   id                text PRIMARY KEY,

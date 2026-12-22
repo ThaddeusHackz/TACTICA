@@ -7,18 +7,18 @@ html body [data-reveal]:not(.is-visible) {
 
 /* Resolve legacy white text against the nearest explicit surface. */
 :is(.bg-black,.bg-slate-900,.bg-slate-950,.bg-gray-900,.bg-zinc-900,.bg-ink,.bg-crimson,.bg-pitch,.bg-cobalt,.bg-scarlet) { --surface-label: #fff; }
-:is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-gold,.gaffer-glass) { --surface-label: #0b0f14; }
+:is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-gold,.tactica-glass) { --surface-label: #0b0f14; }
 html body .text-white, html body .hover\:text-white:hover { color: var(--surface-label, #0b0f14); }
 html body .bg-crimson.hover\:bg-gold:hover { --surface-label: #0b0f14; }
 
 /* Darker amber for headings on white. */
-html body :is(.gaffer-gradient-text,main h1 .text-gold,main h2 .text-gold) {
+html body :is(.tactica-gradient-text,main h1 .text-gold,main h2 .text-gold) {
   background-image: linear-gradient(90deg,#b31025,#865900,#006b3f,#b31025);
   background-color: #865900;
 }
 @supports not ((background-clip: text) or (-webkit-background-clip: text)) {
-  html body :is(.gaffer-gradient-text,main h1 .text-gold,main h2 .text-gold) { background: none; color: inherit; }
+  html body :is(.tactica-gradient-text,main h1 .text-gold,main h2 .text-gold) { background: none; color: inherit; }
 }
 @media print, (forced-colors: active) {
-  html body :is(.gaffer-gradient-text,main h1 .text-gold,main h2 .text-gold) { background: none; color: CanvasText; }
+  html body :is(.tactica-gradient-text,main h1 .text-gold,main h2 .text-gold) { background: none; color: CanvasText; }
 }

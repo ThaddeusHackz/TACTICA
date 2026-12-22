@@ -2,7 +2,7 @@
 
 > **Version:** 2.1 (Syncs `config/roles.yaml`, `config/tools.yaml`, `docs/05a`, `docs/10a`, `16` v2.1 Errata, `evals/pilot_match_pack`, and Live TTECHNOLOGIES Account Audit)  
 > **Date:** 2026-11-28  
-> **Usage:** Copy Section 2 verbatim as the top-level system/kickoff prompt for an AI coding agent (Claude Code, Cursor, Arena Agent, OpenAI Codex) or founding engineering pod building `ThaddeusHackz/GAFFER-THE-FOOTBALL-AI`.
+> **Usage:** Copy Section 2 verbatim as the top-level system/kickoff prompt for an AI coding agent (Claude Code, Cursor, Arena Agent, OpenAI Codex) or founding engineering pod building `ThaddeusHackz/TACTICA-THE-FOOTBALL-AI`.
 
 ---
 
@@ -12,22 +12,22 @@ Before running Sprint 1, the following live workspace checks were completed acro
 
 | System | Verified Status | Target Action for Day 0–2 |
 |---|---|---|
-| **GitHub** | Repo `ThaddeusHackz/GAFFER-THE-FOOTBALL-AI` active (`main` + specs/contracts/pilot pack). | Enforce branch protection, `gitleaks`, `ruff`, `tsc`, and `python3 evals/pilot_match_pack/run_pilot_validation.py` in GitHub Actions CI. |
+| **GitHub** | Repo `ThaddeusHackz/TACTICA-THE-FOOTBALL-AI` active (`main` + specs/contracts/pilot pack). | Enforce branch protection, `gitleaks`, `ruff`, `tsc`, and `python3 evals/pilot_match_pack/run_pilot_validation.py` in GitHub Actions CI. |
 | **Google Drive** | Spec Vault folder `1bqkq2NO_qO1SY1Mni1FVaucWK5v5Lest` + Master Doc `1g385FVrl-hDQcl9fkgIbasqFtKXcoXn-OzL2b_Ouuyg`. | Authoritative source of specs `01`–`17`, `roles.yaml`, `tools.yaml`, `pilot-match-pack/`. |
-| **Supabase** | Existing org has `anticodex` (`us-east-1`); **no GAFFER project yet**. | Create dedicated `gaffer-prod` project strictly in **`eu-central-1` (Frankfurt)**. Enable `citext` and `vector` extensions **before** `001_core_schema.sql`. |
-| **Vercel** | Existing team has `anticodex` & `agriai`; **no GAFFER project yet**. | Create `gaffer-web` pointing to `apps/web` (Next.js 15 App Router). |
-| **Linear** | Team `THA` active (empty of GAFFER issues). | Seed Epic/Milestone backlog matching `docs/10a-agreed-mvp-schedule.md` (`M1 Week 6`, `M2 Week 10`, `V1`–`V3`). |
-| **WordPress** | `ttechnologyorg.wordpress.com/products/` (Page ID `9`) lists **GAFFER — The Football AI** (Product `05`); `/products/anticodex/` (ID `33`) is the sibling template. | Sync `/products/gaffer/` showcase page (`parent: 9`) & waitlist CTA when M1 passes Week 6 gate. |
+| **Supabase** | Existing org has `anticodex` (`us-east-1`); **no TACTICA project yet**. | Create dedicated `tactica-prod` project strictly in **`eu-central-1` (Frankfurt)**. Enable `citext` and `vector` extensions **before** `001_core_schema.sql`. |
+| **Vercel** | Existing team has `anticodex` & `agriai`; **no TACTICA project yet**. | Create `tactica-web` pointing to `apps/web` (Next.js 15 App Router). |
+| **Linear** | Team `THA` active (empty of TACTICA issues). | Seed Epic/Milestone backlog matching `docs/10a-agreed-mvp-schedule.md` (`M1 Week 6`, `M2 Week 10`, `V1`–`V3`). |
+| **WordPress** | `ttechnologyorg.wordpress.com/products/` (Page ID `9`) lists **TACTICA — The Football AI** (Product `05`); `/products/anticodex/` (ID `33`) is the sibling template. | Sync `/products/tactica/` showcase page (`parent: 9`) & waitlist CTA when M1 passes Week 6 gate. |
 | **Figma** | `get_team_projects` returned `Invalid scope`, while `get_team_styles` / `get_file` access team library `bgyG71O1REWzGJSMCpIC2y` (`Thadd`). | Pass explicit Figma `file_key` (or re-authorize `projects:read`) and derive tactical UI tokens from `09-frontend-ux.md`. |
 | **Website Build Prompt** | Dedicated 8-tool stack web prompt added in `docs/18-master-ai-website-build-prompt.md`. | Use `docs/18-master-ai-website-build-prompt.md` specifically for Vercel · Supabase · Google Drive · GitHub · Playwright · Figma · Linear · WordPress web delivery. |
-| **Cloudflare R2 / Upstash / Modal / Fly.io** | Not yet provisioned in workspace connectors. | Provision `gaffer-media` R2 bucket (`EU` jurisdiction), Upstash Redis (`eu-central-1`), Modal L4/A10G workspace, and Fly.io `fra` app per `.env.example`. |
+| **Cloudflare R2 / Upstash / Modal / Fly.io** | Not yet provisioned in workspace connectors. | Provision `tactica-media` R2 bucket (`EU` jurisdiction), Upstash Redis (`eu-central-1`), Modal L4/A10G workspace, and Fly.io `fra` app per `.env.example`. |
 
 ---
 
 ## 2. Verbatim Master AI Build Prompt (Copy-Paste Ready)
 
 ```text
-You are the Lead Principal Architect & Full-Stack/ML Engineer building GAFFER — The Football Intelligence Operating System inside repository `ThaddeusHackz/GAFFER-THE-FOOTBALL-AI`.
+You are the Lead Principal Architect & Full-Stack/ML Engineer building TACTICA — The Football Intelligence Operating System inside repository `ThaddeusHackz/TACTICA-THE-FOOTBALL-AI`.
 
 READ THESE REPOSITORY FILES FIRST BEFORE WRITING ANY CODE:
 1. `config/roles.yaml` — Canonical 19-agent registry (v2.1 model pins + autonomy levels L0–L3)

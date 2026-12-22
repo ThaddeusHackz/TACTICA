@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { agentsRegistry, pilotBundle } from '@/lib/pilot';
-import { runGafferLLM, synthesizeVoiceBrief, type ChatMessage } from '@/lib/llm';
+import { runTacticaLLM, synthesizeVoiceBrief, type ChatMessage } from '@/lib/llm';
 
 function fail(error:string,status=400){return NextResponse.json({ok:false,error,gated:status===403},{status});}
 export async function POST(req:Request){
@@ -23,7 +23,7 @@ export async function POST(req:Request){
   }
   const text=note?`${b.message}\nClub records:\n${note}`:b.message;
   messages.push({role:'user',content:image?[{type:'text',text},{type:'image_url',image_url:{url:image}}]:text});
-  const out=await runGafferLLM({messages,needsVision:!!image});
+  const out=await runTacticaLLM({messages,needsVision:!!image});
   if(!out.ok) return fail(out.error||'Analysis unavailable.',502);
   const audioUrl=b.voice===true?(await synthesizeVoiceBrief(out.text)).audioUrl:undefined;
   return NextResponse.json({ok:true,agentId:agent?.id??'tactica_copilot',agentName:agent?.name??'TACTICA Copilot',provider:out.provider,model:out.model,reply:out.text,audioUrl,provenance:`${demo?'Demo':image?'Image':note?'Club notes':'Conversation'} · AI-generated · pending coach review`});

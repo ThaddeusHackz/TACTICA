@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build deterministic GAFFER Pilot Match Pack fixtures from Metrica Sports Sample_Game_2.
+"""Build deterministic TACTICA Pilot Match Pack fixtures from Metrica Sports Sample_Game_2.
 
 Source dataset:
   Metrica Sports Sample Data — Sample_Game_2_RawEventsData.csv
@@ -17,7 +17,7 @@ from pathlib import Path
 PACK_DIR = Path(__file__).resolve().parent
 SOURCE_CSV = PACK_DIR / "source" / "Sample_Game_2_RawEventsData.csv"
 
-ORG_ID = "org_pilot_gaffer_demo"
+ORG_ID = "org_pilot_tactica_demo"
 CLUB_HOME_ID = "clb_pilot_home"
 CLUB_AWAY_ID = "clb_pilot_away"
 TEAM_HOME_ID = "tm_pilot_home"
@@ -582,8 +582,8 @@ def build() -> None:
         "schema_version": "match_metadata.v1",
         "org": {
             "id": ORG_ID,
-            "name": "GAFFER Pilot Demo Club",
-            "slug": "gaffer-pilot-demo",
+            "name": "TACTICA Pilot Demo Club",
+            "slug": "tactica-pilot-demo",
             "plan": "pro",
             "region": "eu",
         },

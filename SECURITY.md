@@ -2,7 +2,7 @@
 
 ## Multi-Tenant Isolation
 - Every tenant-owned PostgreSQL table enforces `ENABLE ROW LEVEL SECURITY` and `FORCE ROW LEVEL SECURITY`.
-- Requests must explicitly bind `app.current_org_id` via `gaffer_current_org_id()` (`NULLIF(..., '')`). Blank or unset session variables return zero rows.
+- Requests must explicitly bind `app.current_org_id` via `tactica_current_org_id()` (`NULLIF(..., '')`). Blank or unset session variables return zero rows.
 
 ## Regulatory Hard Boundaries
 1. **Medical Data (`FEATURE_MEDICAL=false`):** `get_injury_history`, `club_doctor`, `head_of_sports_science`, and `physiotherapist` fail closed (`HTTP 403`) until GDPR Art. 9 DPIA, signed DPA/BAA, isolated `ENCRYPTION_KEY_MEDICAL`, penetration testing, and Responsible Clinician sign-off are completed.

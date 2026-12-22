@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Runnable end-to-end validation harness for the GAFFER Pilot Match Pack.
+"""Runnable end-to-end validation harness for the TACTICA Pilot Match Pack.
 
 Validates:
 1. Rights attestation & SHA-256 integrity of source and derived fixtures
@@ -130,7 +130,7 @@ def authorize_loan_manager_clip(clip: dict, roles_map: dict, tools_map: dict, fe
     src = clip.get("rights_source_type")
     if src not in allowed_sources:
         return False, f"denied_source_type:{src}"
-    if clip.get("org_id") != "org_pilot_gaffer_demo":
+    if clip.get("org_id") != "org_pilot_tactica_demo":
         return False, "denied_cross_tenant_unshared"
     if not clip.get("active_loan_link"):
         return False, "denied_missing_active_loan_link"

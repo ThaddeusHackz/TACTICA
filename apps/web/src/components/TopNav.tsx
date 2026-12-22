@@ -20,7 +20,7 @@ export function TopNav() {
     <div className="tricolor-bar" aria-hidden="true" />
     <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2">
       <Link href="/" onClick={close} className="flex items-center gap-2 font-mono text-sm font-bold tracking-[0.22em] text-ink">
-        <img src="/brand/tactica-logo-animated.svg" width={32} height={32} alt="" />TACTICA
+        <img src="/brand/crest.png" width={32} height={32} alt="" />TACTICA
       </Link>
       <button type="button" className="rounded-md border border-border p-2 xl:hidden" aria-controls="primary-nav" aria-expanded={open} aria-label="Toggle navigation" onClick={() => setOpen(!open)}>
         {open ? <X size={18} /> : <Menu size={18} />}

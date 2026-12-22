@@ -1,11 +1,11 @@
 services:
   - type: web
-    name: gaffer-api
+    name: tactica-api
     runtime: python
     region: frankfurt
     plan: starter
     buildCommand: pip install -r apps/api/requirements.txt
-    startCommand: uvicorn apps.api.gaffer_api.main:app --host 0.0.0.0 --port $PORT
+    startCommand: uvicorn apps.api.tactica_api.main:app --host 0.0.0.0 --port $PORT
     healthCheckPath: /health
     envVars:
       - key: PYTHON_VERSION
@@ -45,7 +45,7 @@ services:
       - key: R2_SECRET_ACCESS_KEY
         sync: false
       - key: R2_BUCKET
-        value: "gaffer-media"
+        value: "tactica-media"
       - key: GEMINI_API_KEY
         sync: false
       - key: GROQ_API_KEY

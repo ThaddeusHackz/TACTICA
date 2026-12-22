@@ -1,7 +1,7 @@
 import type { Config } from "tailwindcss";
 
 /**
- * GAFFER White theme.
+ * TACTICA White theme.
  * Token names are kept stable (canvas/surface/ink/...) so every page flips
  * to the light palette without touching component markup.
  */

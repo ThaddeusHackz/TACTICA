@@ -4,10 +4,10 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo } from "react";
 
 /**
- * Global motion engine for GAFFER.
+ * Global motion engine for TACTICA.
  * - Auto scroll-reveal with stagger for sections, cards, headings, list items
  * - Scroll progress bar, cursor spotlight + football cursor
- * - 3D tilt + spotlight on .gaffer-card-hover, magnetic buttons, click ripples
+ * - 3D tilt + spotlight on .tactica-card-hover, magnetic buttons, click ripples
  * - Animated number count-up for [data-count] elements
  * Everything is disabled under prefers-reduced-motion.
  */
@@ -15,8 +15,8 @@ const REVEAL_SELECTOR = [
   "main section",
   "main h1",
   "main h2",
-  "main .gaffer-glass",
-  "main .gaffer-card-hover",
+  "main .tactica-glass",
+  "main .tactica-card-hover",
   "main .rounded-2xl",
   "main .rounded-xl.border",
   "main li",
@@ -24,7 +24,7 @@ const REVEAL_SELECTOR = [
   "footer > div",
 ].join(",");
 
-const MAGNETIC = ".gaffer-magnetic, a.bg-crimson, button.bg-crimson";
+const MAGNETIC = ".tactica-magnetic, a.bg-crimson, button.bg-crimson";
 
 export function MotionLayer() {
   const pathname = usePathname();
@@ -114,7 +114,7 @@ export function MotionLayer() {
       const target = e.target as HTMLElement | null;
       root.style.setProperty("--cs", target?.closest("a,button,input,textarea,select") ? "1.6" : "1");
 
-      const card = target?.closest<HTMLElement>(".gaffer-card-hover");
+      const card = target?.closest<HTMLElement>(".tactica-card-hover");
       if (card) {
         const r = card.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width;
@@ -134,7 +134,7 @@ export function MotionLayer() {
 
     const onOut = (e: PointerEvent) => {
       const el = e.target as HTMLElement | null;
-      const card = el?.closest<HTMLElement>(".gaffer-card-hover");
+      const card = el?.closest<HTMLElement>(".tactica-card-hover");
       if (card && !card.contains(e.relatedTarget as Node)) {
         card.style.setProperty("--rx", "0deg");
         card.style.setProperty("--ry", "0deg");
@@ -148,7 +148,7 @@ export function MotionLayer() {
 
     const onDown = (e: PointerEvent) => {
       const dot = document.createElement("span");
-      dot.className = "gaffer-ripple";
+      dot.className = "tactica-ripple";
       dot.style.left = `${e.clientX}px`;
       dot.style.top = `${e.clientY}px`;
       document.body.appendChild(dot);
@@ -171,9 +171,9 @@ export function MotionLayer() {
 
   return (
     <div aria-hidden="true" className="no-print">
-      <div className="gaffer-progress" />
-      <div className="gaffer-spotlight" />
-      <div className="gaffer-particles">
+      <div className="tactica-progress" />
+      <div className="tactica-spotlight" />
+      <div className="tactica-particles">
         {particles.map((p, i) => (
           <span
             key={i}
@@ -181,7 +181,7 @@ export function MotionLayer() {
           />
         ))}
       </div>
-      <div className="gaffer-cursor-ball" />
+      <div className="tactica-cursor-ball" />
     </div>
   );
 }

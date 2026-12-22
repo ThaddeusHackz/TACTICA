@@ -1,4 +1,4 @@
-# 19: GAFFER Next-Generation Football Intelligence OS Vision & Architecture Update
+# 19: TACTICA Next-Generation Football Intelligence OS Vision & Architecture Update
 
 > **Updated:** 2026-12-12  
 > **Author:** Thaddeus Tagoe (TTECHNOLOGIES)  
@@ -8,7 +8,7 @@
 
 ## 1. Mission: The World's Open Football Intelligence OS (100% Free, Zero Pricing)
 
-GAFFER is completely free and open-source (Apache-2.0). All pricing tiers, subscriptions, and paywall pages are permanently removed from the product. Every grassroots academy, semi-pro staff, analyst, player, and club gets full access to the OS using their own rights-attested footage, records, and API keys.
+TACTICA is completely free and open-source (Apache-2.0). All pricing tiers, subscriptions, and paywall pages are permanently removed from the product. Every grassroots academy, semi-pro staff, analyst, player, and club gets full access to the OS using their own rights-attested footage, records, and API keys.
 
 ---
 
@@ -24,10 +24,10 @@ GAFFER is completely free and open-source (Apache-2.0). All pricing tiers, subsc
    - Each room carries role-specific telemetry, mission checklist, contracted tools (`config/roles.yaml ∩ config/tools.yaml`), live AI coaching chat, and optional ElevenLabs voice brief playback.
    - Medical roles (`club_doctor`, `head_of_sports_science`, `physiotherapist`) remain strictly fail-closed (`FEATURE_MEDICAL=false`) until clinical sign-off while still transparently displaying their governance boundaries.
 
-3. **Persistent Floating Live AI Side Copilot (`GafferCopilot`):**
+3. **Persistent Floating Live AI Side Copilot (`TacticaCopilot`):**
    - Available on every screen via the side dock icon.
    - Explains any football metric (`xG`, `xT`, `VAEP`, `PPDA`, `Field Tilt`), navigates users to the right agent room, and answers live tactical questions on the spot.
 
 4. **Championship Visual Identity (Red, Gold, Green, Black, White):**
    - High-contrast championship sports-broadcast aesthetic combining Deep Pitch Black (`#07090C`), Championship Red (`#CE1126`), Victory Gold (`#FCD116`), Turf Green (`#006B3F` / `#16A34A`), and Pure Matchday White (`#FFFFFF`).
-   - Animated custom GAFFER crest (`apps/web/public/brand/gaffer-logo-animated.svg`), interactive 3D `105x68m` tactical pitch hero, and zero em-dashes across all copy and docs.
+   - Animated custom TACTICA crest (`apps/web/public/brand/crest.png`), interactive 3D `105x68m` tactical pitch hero, and zero em-dashes across all copy and docs.

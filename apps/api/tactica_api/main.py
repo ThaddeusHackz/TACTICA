@@ -1,4 +1,4 @@
-"""GAFFER Core FastAPI Gateway — Deployable on Render (`render.yaml`)."""
+"""TACTICA Core FastAPI Gateway — Deployable on Render (`render.yaml`)."""
 from __future__ import annotations
 
 import asyncio
@@ -24,15 +24,15 @@ for extra in [
     if str(extra) not in sys.path:
         sys.path.insert(0, str(extra))
 
-from gaffer_analytics.engine import compute_match_metrics, compute_pass_network, compute_xt_grid
-from gaffer_agents.tool_gateway import PolicyDeniedError, ToolGateway
-from gaffer_agents.orchestrator import MODEL_PINS_V2_1, run_mvp_matchday_agents
-from gaffer_cv.pipeline_spec import CV_STAGES
+from tactica_analytics.engine import compute_match_metrics, compute_pass_network, compute_xt_grid
+from tactica_agents.tool_gateway import PolicyDeniedError, ToolGateway
+from tactica_agents.orchestrator import MODEL_PINS_V2_1, run_mvp_matchday_agents
+from tactica_cv.pipeline_spec import CV_STAGES
 
 PILOT_DIR = ROOT / "evals" / "pilot_match_pack"
 
 app = FastAPI(
-    title="GAFFER — Football Intelligence OS API",
+    title="TACTICA — Football Intelligence OS API",
     version="2.1.0",
     description="Deterministic football analytics, default-deny 19-agent backroom workforce, and evidence-cited tactical reporting.",
 )
@@ -62,7 +62,7 @@ async def policy_denied_handler(_request: Request, exc: PolicyDeniedError) -> JS
     return JSONResponse(
         status_code=exc.status_code,
         content={
-            "type": f"https://gaffer.ttechnologies.dev/errors/{exc.code.lower()}",
+            "type": f"https://tactica.ttechnologies.dev/errors/{exc.code.lower()}",
             "title": exc.code,
             "status": exc.status_code,
             "detail": str(exc),
@@ -76,7 +76,7 @@ async def health() -> dict[str, Any]:
     gw = _gateway()
     return {
         "status": "ok",
-        "service": "gaffer-api",
+        "service": "tactica-api",
         "version": "2.1.0",
         "feature_flags": {
             "FEATURE_MEDICAL": gw.feature_medical,
@@ -153,16 +153,16 @@ class RightsAttestationRequest(BaseModel):
 @app.post("/v1/uploads/presign")
 async def presign_upload(
     body: RightsAttestationRequest,
-    x_gaffer_org_id: str | None = Header(default=None),
+    x_tactica_org_id: str | None = Header(default=None),
 ) -> dict[str, Any]:
-    if not x_gaffer_org_id:
-        raise PolicyDeniedError("Missing X-Gaffer-Org-Id tenant header.", code="MISSING_TENANT_ORG", status_code=401)
+    if not x_tactica_org_id:
+        raise PolicyDeniedError("Missing X-Tactica-Org-Id tenant header.", code="MISSING_TENANT_ORG", status_code=401)
     gw = _gateway()
     verdict = gw.enforce_rights_attestation(body.model_dump())
-    bucket = os.getenv("R2_BUCKET", "gaffer-media")
-    storage_key = f"{x_gaffer_org_id}/uploads/{body.filename}"
+    bucket = os.getenv("R2_BUCKET", "tactica-media")
+    storage_key = f"{x_tactica_org_id}/uploads/{body.filename}"
     return {
-        "org_id": x_gaffer_org_id,
+        "org_id": x_tactica_org_id,
         "bucket": bucket,
         "storage_key": storage_key,
         "rights_verdict": verdict,
@@ -199,13 +199,13 @@ class ToolAuthorizeRequest(BaseModel):
 @app.post("/v1/agents/authorize-tool")
 async def authorize_tool(
     body: ToolAuthorizeRequest,
-    x_gaffer_org_id: str | None = Header(default=None),
+    x_tactica_org_id: str | None = Header(default=None),
 ) -> dict[str, Any]:
     gw = _gateway()
     return gw.authorize_tool_call(
         agent_id=body.agent_id,
         tool_name=body.tool_name,
-        org_id=x_gaffer_org_id or "",
+        org_id=x_tactica_org_id or "",
         payload=body.payload,
     )
 
@@ -213,11 +213,11 @@ async def authorize_tool(
 @app.post("/v1/agents/run-mvp")
 async def run_mvp_agents_endpoint(
     match_id: str = "mtc_pilot_metrica_g2",
-    x_gaffer_org_id: str = Header(default="org_pilot_gaffer_demo"),
+    x_tactica_org_id: str = Header(default="org_pilot_tactica_demo"),
 ) -> dict[str, Any]:
     metrics = _load_pilot_json("metrics_computed.json")
     clips = _load_pilot_json("clips_manifest.json")["clips"]
-    return run_mvp_matchday_agents(org_id=x_gaffer_org_id, match_id=match_id, metrics=metrics, clips=clips, gateway=_gateway())
+    return run_mvp_matchday_agents(org_id=x_tactica_org_id, match_id=match_id, metrics=metrics, clips=clips, gateway=_gateway())
 
 
 @app.get("/v1/matches/{match_id}/stream")

@@ -1,5 +1,5 @@
 -- =============================================================================
--- GAFFER Migration 000 — Mandatory PostgreSQL Extensions
+-- TACTICA Migration 000 — Mandatory PostgreSQL Extensions
 -- =============================================================================
 CREATE EXTENSION IF NOT EXISTS citext;
 CREATE EXTENSION IF NOT EXISTS vector;

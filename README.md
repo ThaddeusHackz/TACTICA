@@ -1,14 +1,35 @@
-<img src="apps/web/public/brand/tactica-logo-animated.svg" alt="TACTICA crest" width="128" />
+<img src="apps/web/public/brand/wordmark.jpg" alt="TACTICA" width="100%" />
 
-# TACTICA — Football intelligence for coaches and analysts
+# TACTICA · Football intelligence for coaches and analysts
 
-Explore a pilot match on a 3D pitch, consult a specialist, or ask a question about your own club records. TACTICA is open source under [Apache 2.0](LICENSE). Hosted model and voice services may have separate costs.
+**The team with fewer expected goals won 3–2. What did the press have to do with it?**
 
-[Live site](https://gaffer-web-dusky.vercel.app) · [Pilot match](https://gaffer-web-dusky.vercel.app/demo) · [Agent rooms](https://gaffer-web-dusky.vercel.app/agents) · [Evidence Workspace](https://gaffer-web-dusky.vercel.app/evidence) · [Match intake](https://gaffer-web-dusky.vercel.app/matches/new)
+TACTICA puts match events, a 3D pitch and 19 specialist perspectives in one workspace. Start with the pilot match, follow a claim back to its source, then try the same review with your own records.
 
-## Start with a football question
+[Brand film](apps/web/public/brand/reel.mp4) · [Pilot report](evals/pilot_match_pack/coach_reviewed_report.md) · [Run locally](#local-development) · [Architecture](#repository-map) · [Apache 2.0](LICENSE)
 
-- **Explore the demo:** use the pilot match to inspect example events. Its numbers describe the sample match, not your team.
+## The first 23 seconds to study
+
+| Pilot match | Goals | Expected goals |
+|:--|--:|--:|
+| Home XI | **3** | 1.827 |
+| Away XI | 2 | **1.981** |
+
+At **07:45**, Player 7 wins the ball. Eight passes later, at **08:08**, Player 10 scores. The [reviewed report](evals/pilot_match_pack/coach_reviewed_report.md) links all three home goals to pressing recoveries. That makes the press worth studying. It doesn’t tell us how often the same press failed.
+
+**Try the analyst’s check:** find `evt_pilot_0189` and `evt_pilot_0199` in the [event log](evals/pilot_match_pack/events_expected.json). Compare that sequence with a recovery that did not produce a shot. What changed about the first forward pass?
+
+| Open locally | What to try |
+|---|---|
+| [/demo](http://localhost:3000/demo) | Inspect the pilot match on the pitch. |
+| [/agents](http://localhost:3000/agents) | Ask an attacking coach and a defensive coach about the same move. |
+| [/evidence](http://localhost:3000/evidence) | Bring a still or event record and ask what it can establish. |
+| [/matches/new](http://localhost:3000/matches/new) | Start a new match intake. |
+
+> The pilot is a sample, not a live scouting feed. Hosted model and voice services may charge separately.
+
+## Bring your own evidence
+
 - **Review club evidence:** in `/evidence`, select a specialist, attach a JPEG or PNG still or a CSV, JSON, TXT or Markdown record, and add match context. Use only material you have permission to share with the configured provider.
 - **Ask a bounded question:** “Which passing lanes are visible in this still? What would you need to see before judging the timing of the press?” A single frame cannot establish movement over time. The evidence form is not a full-match video processor.
 - **Check the answer:** compare observations with the original evidence. Treat tactical recommendations as hypotheses, not measured events.

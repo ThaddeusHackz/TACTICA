@@ -1,4 +1,4 @@
-"""GAFFER Red-Team Security, Compliance, Analytics & API Verification Suite."""
+"""TACTICA Red-Team Security, Compliance, Analytics & API Verification Suite."""
 from __future__ import annotations
 
 import json
@@ -6,17 +6,17 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from apps.api.gaffer_api.main import app
-from gaffer_agents.tool_gateway import (
+from apps.api.tactica_api.main import app
+from tactica_agents.tool_gateway import (
     MedicalFeatureDisabledError,
     MinorProtectionError,
     PolicyDeniedError,
     ToolGateway,
 )
-from gaffer_agents.validators import validate_citations, validate_confidence_gate, validate_numeric_grounding
-from gaffer_analytics.engine import compute_match_metrics, compute_player_style_vector, compute_shot_xg
-from gaffer_ingest.ffmpeg_commands import build_full_match_sprite_command
-from gaffer_delivery.voice_cache import compute_voice_cache_key
+from tactica_agents.validators import validate_citations, validate_confidence_gate, validate_numeric_grounding
+from tactica_analytics.engine import compute_match_metrics, compute_player_style_vector, compute_shot_xg
+from tactica_ingest.ffmpeg_commands import build_full_match_sprite_command
+from tactica_delivery.voice_cache import compute_voice_cache_key
 
 ROOT = Path(__file__).resolve().parents[2]
 PILOT_DIR = ROOT / "evals" / "pilot_match_pack"
@@ -43,7 +43,7 @@ def test_feature_medical_false_fails_closed_403():
 
     resp = client.post(
         "/v1/agents/authorize-tool",
-        headers={"X-Gaffer-Org-Id": "org_test"},
+        headers={"X-Tactica-Org-Id": "org_test"},
         json={"agent_id": "club_doctor", "tool_name": "get_injury_history"},
     )
     assert resp.status_code == 403
@@ -87,11 +87,11 @@ def test_loan_manager_clip_scoping_matrix():
     clips = json.loads((PILOT_DIR / "clips_manifest.json").read_text())["loan_manager_policy_test_clips"]
     for clip in clips:
         if clip["expected_loan_manager_access"] == "allow":
-            res = gw.authorize_tool_call("loan_manager", "search_clips", "org_pilot_gaffer_demo", payload=clip)
+            res = gw.authorize_tool_call("loan_manager", "search_clips", "org_pilot_tactica_demo", payload=clip)
             assert res["authorized"] is True
         else:
             with pytest.raises(PolicyDeniedError):
-                gw.authorize_tool_call("loan_manager", "search_clips", "org_pilot_gaffer_demo", payload=clip)
+                gw.authorize_tool_call("loan_manager", "search_clips", "org_pilot_tactica_demo", payload=clip)
 
 
 def test_rights_attestation_required_before_upload_presign():
@@ -100,14 +100,14 @@ def test_rights_attestation_required_before_upload_presign():
 
     r1 = client.post(
         "/v1/uploads/presign",
-        headers={"X-Gaffer-Org-Id": "org_club_a"},
+        headers={"X-Tactica-Org-Id": "org_club_a"},
         json={"match_title": "Test", "filename": "m.mp4", "source_type": "club_camera", "attested": False},
     )
     assert r1.status_code == 400
 
     r2 = client.post(
         "/v1/uploads/presign",
-        headers={"X-Gaffer-Org-Id": "org_club_a"},
+        headers={"X-Tactica-Org-Id": "org_club_a"},
         json={"match_title": "YT Demo", "filename": "demo.mp4", "source_type": "youtube_demo", "attested": True},
     )
     assert r2.status_code == 200

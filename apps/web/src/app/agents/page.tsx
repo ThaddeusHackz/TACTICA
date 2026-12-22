@@ -10,8 +10,8 @@ const PRESET_TESTS = [
   { label: "Medical Gate (403 Expected)", agent_id: "club_doctor", tool_name: "get_injury_history", payload: {} },
   { label: "PA Web Search MVP Lock (403 Expected)", agent_id: "performance_analyst", tool_name: "web_search", payload: { query: "opponent injuries" } },
   { label: "FIFA Art. 19 U16 Minor Block (403 Expected)", agent_id: "scout", tool_name: "find_similar_players", payload: { age: 15, guardian_consent_verified: false } },
-  { label: "Loan Manager YouTube Demo Block (403 Expected)", agent_id: "loan_manager", tool_name: "search_clips", payload: { rights_source_type: "youtube_demo", active_loan_link: true, org_id: "org_pilot_gaffer_demo" } },
-  { label: "Loan Manager Host Share Allow (200 Expected)", agent_id: "loan_manager", tool_name: "search_clips", payload: { rights_source_type: "host_club_loan_share", active_loan_link: true, org_id: "org_pilot_gaffer_demo" } },
+  { label: "Loan Manager YouTube Demo Block (403 Expected)", agent_id: "loan_manager", tool_name: "search_clips", payload: { rights_source_type: "youtube_demo", active_loan_link: true, org_id: "org_pilot_tactica_demo" } },
+  { label: "Loan Manager Host Share Allow (200 Expected)", agent_id: "loan_manager", tool_name: "search_clips", payload: { rights_source_type: "host_club_loan_share", active_loan_link: true, org_id: "org_pilot_tactica_demo" } },
   { label: "MVP Core PA Get Events (200 Expected)", agent_id: "performance_analyst", tool_name: "get_events", payload: { match_id: "mtc_pilot_metrica_g2" } },
 ];
 
@@ -88,7 +88,7 @@ export default function AgentsPage() {
             <Link
               key={agent.id}
               href={`/agents/${agent.id}`}
-              className={`gaffer-card-hover group flex flex-col justify-between rounded-xl border bg-surface/90 p-5 ${accent}`}
+              className={`tactica-card-hover group flex flex-col justify-between rounded-xl border bg-surface/90 p-5 ${accent}`}
             >
               <div>
                 <div className="flex items-start justify-between gap-2">

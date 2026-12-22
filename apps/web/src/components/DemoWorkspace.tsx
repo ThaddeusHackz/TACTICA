@@ -121,7 +121,7 @@ export function DemoWorkspace() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "gaffer-pilot-match-report.json";
+    a.download = "tactica-pilot-match-report.json";
     a.click();
     URL.revokeObjectURL(url);
   };
@@ -149,7 +149,7 @@ export function DemoWorkspace() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = "gaffer-pilot-player-metrics.csv";
+    a.download = "tactica-pilot-player-metrics.csv";
     a.click();
     URL.revokeObjectURL(url);
   };

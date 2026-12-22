@@ -3,7 +3,7 @@ import { Inter, JetBrains_Mono, Playfair_Display } from 'next/font/google';
 import './globals.css';
 import { TopNav } from '@/components/TopNav';
 import { SiteFooter } from '@/components/SiteFooter';
-import { GafferCopilot as Copilot } from '@/components/GafferCopilot';
+import { TacticaCopilot as Copilot } from '@/components/TacticaCopilot';
 import { MotionLayer } from '@/components/MotionLayer';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', fallback: ['Arial','sans-serif'] });
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   title: 'TACTICA | The Football Intelligence Operating System',
   applicationName: 'TACTICA',
   description: 'Review match footage, explore tactics and prepare training with 19 football specialists. Built by TTECHNOLOGIES.',
-  icons: { icon: { url: '/brand/tactica-logo-animated.svg', type: 'image/svg+xml' } },
+  icons: { icon: { url: '/brand/crest.png', type: 'image/png' } },
   openGraph: {
     title: 'TACTICA | The Football Intelligence Operating System',
     description: 'Review match footage, explore tactics and prepare training with 19 football specialists.',
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         }
       `}</style>
       <div aria-hidden="true" className="tactica-intro">
-        <span style={{width:96,height:96,background:'center/contain no-repeat url(/brand/tactica-logo-animated.svg)'}} />
+        <span style={{width:96,height:96,background:'center/contain no-repeat url(/brand/crest.png)'}} />
         TACTICA
       </div>
       <MotionLayer />
