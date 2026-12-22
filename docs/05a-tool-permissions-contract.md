@@ -3,7 +3,7 @@
 > **Version:** 1.0  
 > **Updated:** 2026-11-28  
 > **Source of Truth:** `config/tools.yaml` + `config/roles.yaml` (must remain in 1:1 intersection)  
-> **Scope:** Governs every tool call across all 19 GAFFER role agents, 2 system agents (`citation_validator`, `chat_router`), and the post-approval delivery pipeline.
+> **Scope:** Governs every tool call across all 19 TACTICA role agents, 2 system agents (`citation_validator`, `chat_router`), and the post-approval delivery pipeline.
 
 ---
 
@@ -17,9 +17,9 @@
 **Decision: GRANT `search_clips` to `loan_manager`, strictly scoped to rights-cleared / licensed host-club or parent-club-entitled footage.**
 
 **Why:**
-1. **Product fidelity ("Video is the spine"):** A Loan Manager tracking development plans (`development_vs_plan.v1`) and recall recommendations (`recall_recommendation.v1`) cannot meet GAFFER's 100% evidence-citation standard (`[C:clip_id @ mm:ss]`) from minutes/box scores alone.
+1. **Product fidelity ("Video is the spine"):** A Loan Manager tracking development plans (`development_vs_plan.v1`) and recall recommendations (`recall_recommendation.v1`) cannot meet TACTICA's 100% evidence-citation standard (`[C:clip_id @ mm:ss]`) from minutes/box scores alone.
 2. **Legal & multi-tenant boundaries (`docs/12-security-legal-compliance.md` §7 & `docs/08-data-model-and-api-spec.md`):**
-   - Cross-tenant footage sharing is prohibited by default: if Host Club B happens to also be a GAFFER customer, Parent Club A's `loan_manager` **must never** automatically gain access to Host Club B's private camera footage.
+   - Cross-tenant footage sharing is prohibited by default: if Host Club B happens to also be a TACTICA customer, Parent Club A's `loan_manager` **must never** automatically gain access to Host Club B's private camera footage.
    - However, Parent Club A legitimately obtains loanee match clips via **(a)** its own licensed scouting/broadcast feed rider (`licensed_feed`), **(b)** open research/benchmark datasets (`open_dataset`), **(c)** its own camera footage from pre-season/U21/cup appearances (`club_camera`), or **(d)** an explicit bilateral host-club loan data/video sharing agreement (`host_club_loan_share`) recorded in `rights_attestations` and linked to an active `loans` record.
 
 ### 1.3 Enforced Runtime Contract for `loan_manager.search_clips`

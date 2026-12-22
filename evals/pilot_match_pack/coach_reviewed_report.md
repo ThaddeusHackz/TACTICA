@@ -1,4 +1,4 @@
-# GAFFER Pilot Match Report — Pilot Home XI 3–2 Pilot Away XI
+# TACTICA Pilot Match Report — Pilot Home XI 3–2 Pilot Away XI
 
 > **Status:** Approved with Edits (`human_edit_rate: 14%`) · **Model:** `gemini-3.8-flash`  
 > **Source Attestation:** `rat_pilot_metrica_g2` (`open_dataset` — Metrica Sports Sample Game 2, anonymized)  

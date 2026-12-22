@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Compliance & Legal Boundaries — GAFFER OS",
+  title: "Compliance & Legal Boundaries — TACTICA OS",
 };
 
 export default function LegalPage() {
@@ -12,14 +12,14 @@ export default function LegalPage() {
         Hard Compliance Boundaries
       </h1>
       <p className="mt-3 text-sm text-muted">
-        GAFFER enforces legal and sporting-governance constraints in code — not merely in documentation.
+        TACTICA enforces legal and sporting-governance constraints in code — not merely in documentation.
       </p>
 
       <div className="mt-8 space-y-5">
         {[
           {
             title: "1. Media Rights & Zero Broadcast Scraping",
-            body: "GAFFER processes club-owned camera recordings (Veo, Pixellot, Spiideo), user-owned footage with signed rights attestations, open research datasets (Metrica Sports, StatsBomb Open Data), and customer-licensed data feeds. Pirated IPTV feeds and broadcast scraping are strictly prohibited.",
+            body: "TACTICA processes club-owned camera recordings (Veo, Pixellot, Spiideo), user-owned footage with signed rights attestations, open research datasets (Metrica Sports, StatsBomb Open Data), and customer-licensed data feeds. Pirated IPTV feeds and broadcast scraping are strictly prohibited.",
           },
           {
             title: "2. GDPR Article 9 Medical Fail-Closed Boundary",
@@ -35,7 +35,7 @@ export default function LegalPage() {
           },
           {
             title: "5. Independent Trademark & Zero-Betting Policy",
-            body: "GAFFER is created by Thaddeus Tagoe / TTECHNOLOGIES under the Apache-2.0 License. GAFFER is not affiliated with, endorsed by, or licensed by FIFA, UEFA, or any domestic league. GAFFER never generates betting odds or match-winner gambling tips.",
+            body: "TACTICA is created by Thaddeus Tagoe / TTECHNOLOGIES under the Apache-2.0 License. TACTICA is not affiliated with, endorsed by, or licensed by FIFA, UEFA, or any domestic league. TACTICA never generates betting odds or match-winner gambling tips.",
           },
         ].map((item) => (
           <section key={item.title} className="rounded-lg border border-border bg-surface p-6">

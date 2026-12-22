@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""GAFFER Tier-0 & AI Provider Environment Smoke Tester."""
+"""TACTICA Tier-0 & AI Provider Environment Smoke Tester."""
 from __future__ import annotations
 
 import os
@@ -25,7 +25,7 @@ FORBIDDEN_MODELS = {
 
 def main() -> int:
     missing = 0
-    print("=== GAFFER Environment Readiness Audit ===\n")
+    print("=== TACTICA Environment Readiness Audit ===\n")
     for group, keys in REQUIRED_GROUPS.items():
         present = [k for k in keys if os.getenv(k) and not os.getenv(k, "").startswith("replace_")]
         status = "PASS" if len(present) == len(keys) else "MISSING"

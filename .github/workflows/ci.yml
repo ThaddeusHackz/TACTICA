@@ -1,4 +1,4 @@
-name: GAFFER CI
+name: TACTICA CI
 
 concurrency:
   group: ci-${{ github.ref }}

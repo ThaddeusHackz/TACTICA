@@ -1,4 +1,4 @@
-# Contributing to GAFFER
+# Contributing to TACTICA
 
 1. Read `docs/17-master-ai-build-prompt.md`, `docs/05a-tool-permissions-contract.md`, and `docs/10a-agreed-mvp-schedule.md`.
 2. Branch off `main` using descriptive names (`feat/...`, `fix/...`, `docs/...`).

@@ -15,7 +15,7 @@ function providers(vision:boolean) {
   if (!vision) chain.push(['nvidia-nim','https://integrate.api.nvidia.com/v1/chat/completions',env.NVIDIA_API_KEY,'meta/llama-3.3-70b-instruct']);
   return chain;
 }
-export async function runGafferLLM(opts:{messages:ChatMessage[];needsVision?:boolean;temperature?:number;maxTokens?:number}):Promise<{ok:boolean;text:string;provider:string;model:string;error?:string}> {
+export async function runTacticaLLM(opts:{messages:ChatMessage[];needsVision?:boolean;temperature?:number;maxTokens?:number}):Promise<{ok:boolean;text:string;provider:string;model:string;error?:string}> {
   const vision=!!opts.needsVision || opts.messages.some(m=>Array.isArray(m.content)&&m.content.some(p=>p.type==='image_url'));
   let error=vision?'No image provider configured.':'No chat provider configured.';
   for (const [provider,url,key,model] of providers(vision)) {

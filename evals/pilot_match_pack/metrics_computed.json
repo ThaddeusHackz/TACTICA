@@ -1,7 +1,7 @@
 {
   "schema_version": "metrics.v1",
   "match_id": "mtc_pilot_metrica_g2",
-  "org_id": "org_pilot_gaffer_demo",
+  "org_id": "org_pilot_tactica_demo",
   "model_version": "pilot-analytics-v1.0.0",
   "as_of": "2026-11-28T12:00:00Z",
   "confidence": 0.94,

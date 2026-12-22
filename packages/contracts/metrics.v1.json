@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://gaffer.ttechnologies.dev/contracts/metrics.v1.json",
-  "title": "GAFFER Metrics v1",
+  "$id": "https://tactica.ttechnologies.dev/contracts/metrics.v1.json",
+  "title": "TACTICA Metrics v1",
   "type": "object",
   "required": ["schema_version", "match_id", "org_id", "model_version", "teams", "players"],
   "properties": {

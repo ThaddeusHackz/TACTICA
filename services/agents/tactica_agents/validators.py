@@ -1,4 +1,4 @@
-"""Zero Traceability = Zero Claim validators for GAFFER agent outputs."""
+"""Zero Traceability = Zero Claim validators for TACTICA agent outputs."""
 from __future__ import annotations
 
 import re

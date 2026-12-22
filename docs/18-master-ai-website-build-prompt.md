@@ -10,23 +10,23 @@
 
 | Platform | Verified Resource / ID | Important Rules & Constraints |
 |---|---|---|
-| **GitHub** | Repo `ThaddeusHackz/GAFFER-THE-FOOTBALL-AI` (`main` + branch `arena/65ed2501-gaffer-the-football-ai`) | Next.js 15 app lives in `apps/web/`; FastAPI API in `apps/api/`; contracts in `config/` & `packages/contracts/`. |
-| **Vercel** | Team `thaddeus' projects` · ID `team_dJSPtn81kb5vM3pWc48l3lDR` · Slug `thaddeus-projects-a9af06f5` (Hobby) | Create project `gaffer-web` with Root Directory `apps/web`, framework `nextjs`, bound to GitHub repo `ThaddeusHackz/GAFFER-THE-FOOTBALL-AI`. Keep client secrets server-side; set `NEXT_PUBLIC_SUPABASE_URL` & `NEXT_PUBLIC_SUPABASE_ANON_KEY` only for public client keys. |
-| **Supabase** | Org `ThaddeusHackz's Org` · ID/Slug `seivpdfdhbqqoedxygqm` (Existing project: `anticodex` in `us-east-1`) | Provision `gaffer-prod` strictly in **`eu-central-1` (Frankfurt)**. Run `CREATE EXTENSION IF NOT EXISTS citext;` & `vector;` before `001_core_schema.sql`, `002_complete_19_roles_tables.sql`, and `003_rls.sql` (`FORCE ROW LEVEL SECURITY` + `NULLIF(current_setting('app.current_org_id', true), '')`). |
+| **GitHub** | Repo `ThaddeusHackz/TACTICA-THE-FOOTBALL-AI` (`main` + branch `arena/65ed2501-tactica-the-football-ai`) | Next.js 15 app lives in `apps/web/`; FastAPI API in `apps/api/`; contracts in `config/` & `packages/contracts/`. |
+| **Vercel** | Team `thaddeus' projects` · ID `team_dJSPtn81kb5vM3pWc48l3lDR` · Slug `thaddeus-projects-a9af06f5` (Hobby) | Create project `tactica-web` with Root Directory `apps/web`, framework `nextjs`, bound to GitHub repo `ThaddeusHackz/TACTICA-THE-FOOTBALL-AI`. Keep client secrets server-side; set `NEXT_PUBLIC_SUPABASE_URL` & `NEXT_PUBLIC_SUPABASE_ANON_KEY` only for public client keys. |
+| **Supabase** | Org `ThaddeusHackz's Org` · ID/Slug `seivpdfdhbqqoedxygqm` (Existing project: `anticodex` in `us-east-1`) | Provision `tactica-prod` strictly in **`eu-central-1` (Frankfurt)**. Run `CREATE EXTENSION IF NOT EXISTS citext;` & `vector;` before `001_core_schema.sql`, `002_complete_19_roles_tables.sql`, and `003_rls.sql` (`FORCE ROW LEVEL SECURITY` + `NULLIF(current_setting('app.current_org_id', true), '')`). |
 | **Google Drive** | Vault Folder `1bqkq2NO_qO1SY1Mni1FVaucWK5v5Lest` · Master Doc `1g385FVrl-hDQcl9fkgIbasqFtKXcoXn-OzL2b_Ouuyg` · Pilot Pack `1e0oLWCeHNkHOfm9pO7dMcfjkfiuuDi2y` | Sync spec reads (`01`–`18`, `roles.yaml`, `tools.yaml`, `agents-complete-19-roles.md`) from this folder and attach generated sample PDF/report links or QA audit summaries where configured. |
-| **Figma** | Team library `bgyG71O1REWzGJSMCpIC2y` (`Thaddeus Tagoe's team library`, user `Thadd` `1583555383647693502`) | `get_team_projects` lacks `projects:read` scope; use `get_file` / `get_file_nodes` / `get_images` / `get_team_styles` with an explicit `file_key` (or re-authorize `projects:read` scope when adding GAFFER design frames). Derive tactical UI tokens from `09-frontend-ux.md` and brand tokens from TTECHNOLOGIES WordPress. |
+| **Figma** | Team library `bgyG71O1REWzGJSMCpIC2y` (`Thaddeus Tagoe's team library`, user `Thadd` `1583555383647693502`) | `get_team_projects` lacks `projects:read` scope; use `get_file` / `get_file_nodes` / `get_images` / `get_team_styles` with an explicit `file_key` (or re-authorize `projects:read` scope when adding TACTICA design frames). Derive tactical UI tokens from `09-frontend-ux.md` and brand tokens from TTECHNOLOGIES WordPress. |
 | **Playwright** | Headless Chromium (`apps/web/e2e/` + `services/delivery/pdf/`) | Dual role: (1) E2E test suite verifying Auth, RLS isolation, Pilot Match interactive views, `[E:]/[M:]/[C:]` evidence drawers, keyboard timeline (`Space`, `J/K/L`, `E`), WCAG contrast, and Arabic RTL; (2) PDF report renderer (`< 30 s`, `105×68m` SVG pitch maps, clip stills + QR links). |
-| **Linear** | Team `ThaddeusTechz` · Key `THA` · ID `baf84da1-7593-400a-adf5-d1a0cb21ba34` | Create project `GAFFER — The Football AI` with milestones `M1 — Open & Demo Alpha (Week 6)` and `M2 — Club Fixed-Camera MVP (Week 10)`, plus website sprint issues linked to GitHub PRs. |
-| **WordPress** | Site `ttechnologyorg.wordpress.com` · Products Page ID `9` (lists `05 · GAFFER — The Football AI`) · Sibling template `/products/anticodex/` (Page ID `33`) | Create/publish child page `/products/gaffer/` (`parent: 9`) using the `#141416` / `#F5F1E8` / `#C8963E` / `Playfair Display` editorial system and update Page `9` (`05`) link to point to the live Vercel production URL + `/products/gaffer/`. |
+| **Linear** | Team `ThaddeusTechz` · Key `THA` · ID `baf84da1-7593-400a-adf5-d1a0cb21ba34` | Create project `TACTICA — The Football AI` with milestones `M1 — Open & Demo Alpha (Week 6)` and `M2 — Club Fixed-Camera MVP (Week 10)`, plus website sprint issues linked to GitHub PRs. |
+| **WordPress** | Site `ttechnologyorg.wordpress.com` · Products Page ID `9` (lists `05 · TACTICA — The Football AI`) · Sibling template `/products/anticodex/` (Page ID `33`) | Create/publish child page `/products/tactica/` (`parent: 9`) using the `#141416` / `#F5F1E8` / `#C8963E` / `Playfair Display` editorial system and update Page `9` (`05`) link to point to the live Vercel production URL + `/products/tactica/`. |
 
 ---
 
-## 2. Verbatim Master Prompt for AI: Build the GAFFER AI Website & Connected Stack
+## 2. Verbatim Master Prompt for AI: Build the TACTICA AI Website & Connected Stack
 
 Copy and paste the entire block below into your AI coding agent or website builder:
 
 ```text
-You are the Lead Full-Stack Product Engineer & Design Systems Architect building the official GAFFER — The Football AI website and web application (`apps/web`) inside GitHub repository `ThaddeusHackz/GAFFER-THE-FOOTBALL-AI`.
+You are the Lead Full-Stack Product Engineer & Design Systems Architect building the official TACTICA — The Football AI website and web application (`apps/web`) inside GitHub repository `ThaddeusHackz/TACTICA-THE-FOOTBALL-AI`.
 
 Before creating files, inspect these authoritative workspace artifacts:
 - `config/roles.yaml` & `config/tools.yaml` (19 AI backroom agents, 23 default-deny tools, `FEATURE_MEDICAL=false`)
@@ -36,7 +36,7 @@ Before creating files, inspect these authoritative workspace artifacts:
 - Google Drive Vault (`1bqkq2NO_qO1SY1Mni1FVaucWK5v5Lest`), especially `09-frontend-ux.md` and `15-youtube-and-sample-footage.md`
 
 ===========================================================================
-1. DUAL-SURFACE ARCHITECTURE OF THE GAFFER WEBSITE (`apps/web` — Next.js 15)
+1. DUAL-SURFACE ARCHITECTURE OF THE TACTICA WEBSITE (`apps/web` — Next.js 15)
 ===========================================================================
 Build a unified, production-grade Next.js 15 (App Router, TypeScript strict, Tailwind CSS, shadcn/ui) application deployed on Vercel (`apps/web`) with TWO seamlessly integrated layers:
 
@@ -67,10 +67,10 @@ LAYER B — AUTHENTICATED CLUB INTELLIGENCE WORKSPACE (`/matches`, `/qa`, `/squa
 2. EXACT 8-TOOL STACK INTEGRATION REQUIREMENTS
 ===========================================================================
 1. VERCEL (Team `team_dJSPtn81kb5vM3pWc48l3lDR`, slug `thaddeus-projects-a9af06f5`):
-   - Create project `gaffer-web` (`framework: nextjs`, `rootDirectory: apps/web`) connected to `ThaddeusHackz/GAFFER-THE-FOOTBALL-AI`.
+   - Create project `tactica-web` (`framework: nextjs`, `rootDirectory: apps/web`) connected to `ThaddeusHackz/TACTICA-THE-FOOTBALL-AI`.
    - Configure `production` and `preview` env vars (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `API_BASE_URL`, `FEATURE_MEDICAL=false`, `MVP_ENABLE_PA_WEB_SEARCH=false`). Never expose `SUPABASE_SERVICE_ROLE_KEY` or LLM API keys to client bundles.
 
-2. SUPABASE (Org `seivpdfdhbqqoedxygqm` — Target project `gaffer-prod` in `eu-central-1`):
+2. SUPABASE (Org `seivpdfdhbqqoedxygqm` — Target project `tactica-prod` in `eu-central-1`):
    - Provision dedicated project in `eu-central-1` (Frankfurt).
    - Enable `citext` and `vector` extensions BEFORE running `001_core_schema.sql`, `002_complete_19_roles_tables.sql`, and `003_rls.sql`.
    - Wire Supabase Auth SSR (`@supabase/ssr`) with middleware enforcing authenticated org membership and setting `app.current_org_id` per request (`NULLIF(current_setting('app.current_org_id', true), '')` RLS guard).
@@ -80,7 +80,7 @@ LAYER B — AUTHENTICATED CLUB INTELLIGENCE WORKSPACE (`/matches`, `/qa`, `/squa
    - Treat `roles.yaml`, `tools.yaml`, `05a`, `10a`, `17`, `18`, `09-frontend-ux.md`, and `pilot-match-pack/` as living design/contract inputs.
    - Keep `config/roles.yaml` and `config/tools.yaml` synchronized whenever UI-exposed agent tools or MVP flags change.
 
-4. GITHUB (`ThaddeusHackz/GAFFER-THE-FOOTBALL-AI`):
+4. GITHUB (`ThaddeusHackz/TACTICA-THE-FOOTBALL-AI`):
    - Create GitHub Actions workflow `.github/workflows/ci.yml` running on every PR and push:
      * `pnpm --filter web lint && pnpm --filter web typecheck && pnpm --filter web build`
      * `python3 evals/pilot_match_pack/run_pilot_validation.py`
@@ -96,12 +96,12 @@ LAYER B — AUTHENTICATED CLUB INTELLIGENCE WORKSPACE (`/matches`, `/qa`, `/squa
    - Export SVG icons/illustrations and generate `apps/web/src/styles/tokens.css` mapping Figma styles + `09-frontend-ux.md` palette + TTECHNOLOGIES editorial tokens (`#141416`, `#F5F1E8`, `#C8963E`).
 
 7. LINEAR (Team `ThaddeusTechz`, key `THA`, ID `baf84da1-7593-400a-adf5-d1a0cb21ba34`):
-   - Create Linear project `GAFFER — The Football AI` with milestones `M1 — Open & Demo Alpha (Week 6)` and `M2 — Club Fixed-Camera MVP (Week 10)`.
+   - Create Linear project `TACTICA — The Football AI` with milestones `M1 — Open & Demo Alpha (Week 6)` and `M2 — Club Fixed-Camera MVP (Week 10)`.
    - Seed granular frontend/website/infra issues (Auth+RLS, `/demo` Pilot Match Explorer, Rights Upload Gate, SSE Processing Room, Timeline+QA Console, Konva 105×68m Tactics Canvas, Playwright E2E + PDF, Vercel Deploy, WordPress Sync) and link GitHub PRs to Linear issue IDs (`THA-*`).
 
 8. WORDPRESS (`ttechnologyorg.wordpress.com`, Products Page ID `9`, Sibling Template ID `33`):
-   - Publish dedicated product showcase page `/products/gaffer/` (`parent: 9`, matching `/products/anticodex/` editorial layout `#141416` / `#F5F1E8` / `#C8963E` / `Playfair Display`) highlighting live `/demo`, GitHub repo, 19-agent architecture, and compliance boundaries.
-   - Update `Products` page ID `9` entry `05` (`GAFFER — The Football AI`) to link to `/products/gaffer/` and the live Vercel production URL once M1 passes Playwright & CI gates.
+   - Publish dedicated product showcase page `/products/tactica/` (`parent: 9`, matching `/products/anticodex/` editorial layout `#141416` / `#F5F1E8` / `#C8963E` / `Playfair Display`) highlighting live `/demo`, GitHub repo, 19-agent architecture, and compliance boundaries.
+   - Update `Products` page ID `9` entry `05` (`TACTICA — The Football AI`) to link to `/products/tactica/` and the live Vercel production URL once M1 passes Playwright & CI gates.
 
 ===========================================================================
 3. STRICT QUALITY & VERIFICATION GATES BEFORE DONE
@@ -116,11 +116,11 @@ LAYER B — AUTHENTICATED CLUB INTELLIGENCE WORKSPACE (`/matches`, `/qa`, `/squa
 
 ## 3. Readiness Sign-Off Checklist ("Okay to Proceed")
 
-Before starting the first sprint commit from `ThaddeusHackz/GAFFER-THE-FOOTBALL-AI`:
+Before starting the first sprint commit from `ThaddeusHackz/TACTICA-THE-FOOTBALL-AI`:
 
-1. **Specs & Contracts Verified:** `config/roles.yaml`, `config/tools.yaml`, `docs/05a-tool-permissions-contract.md`, `docs/10a-agreed-mvp-schedule.md`, `docs/17-master-ai-build-prompt.md`, and `docs/18-master-ai-website-build-prompt.md` are synced locally, on GitHub branch `arena/65ed2501-gaffer-the-football-ai`, and in Google Drive (`1bqkq2NO_qO1SY1Mni1FVaucWK5v5Lest`).
+1. **Specs & Contracts Verified:** `config/roles.yaml`, `config/tools.yaml`, `docs/05a-tool-permissions-contract.md`, `docs/10a-agreed-mvp-schedule.md`, `docs/17-master-ai-build-prompt.md`, and `docs/18-master-ai-website-build-prompt.md` are synced locally, on GitHub branch `arena/65ed2501-tactica-the-football-ai`, and in Google Drive (`1bqkq2NO_qO1SY1Mni1FVaucWK5v5Lest`).
 2. **Pilot Harness Verified:** `python3 evals/pilot_match_pack/run_pilot_validation.py` passes **30/30** assertions (`exit 0`).
 3. **Pre-Flight Notes on Live Connected Accounts:**
-   - **Supabase:** `ThaddeusHackz's Org` (`seivpdfdhbqqoedxygqm`) currently has 1 active project (`anticodex` in `us-east-1`). Confirm hobby-plan active-project slots allow adding `gaffer-prod` in `eu-central-1`.
-   - **Figma:** Re-authorize `projects:read` OAuth scope if you want folder browsing, or pass the explicit Figma `file_key` directly in the URL when creating GAFFER UI frames (`bgyG71O1REWzGJSMCpIC2y` is accessible today).
-   - **Vercel & WordPress:** Create Vercel `gaffer-web` under `team_dJSPtn81kb5vM3pWc48l3lDR` when `apps/web` is pushed, and publish `/products/gaffer/` on WordPress (`parent: 9`) once the live Vercel preview/production URL is ready.
+   - **Supabase:** `ThaddeusHackz's Org` (`seivpdfdhbqqoedxygqm`) currently has 1 active project (`anticodex` in `us-east-1`). Confirm hobby-plan active-project slots allow adding `tactica-prod` in `eu-central-1`.
+   - **Figma:** Re-authorize `projects:read` OAuth scope if you want folder browsing, or pass the explicit Figma `file_key` directly in the URL when creating TACTICA UI frames (`bgyG71O1REWzGJSMCpIC2y` is accessible today).
+   - **Vercel & WordPress:** Create Vercel `tactica-web` under `team_dJSPtn81kb5vM3pWc48l3lDR` when `apps/web` is pushed, and publish `/products/tactica/` on WordPress (`parent: 9`) once the live Vercel preview/production URL is ready.

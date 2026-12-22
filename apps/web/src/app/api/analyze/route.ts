@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { runGafferLLM, type ChatMessage } from "@/lib/llm";
+import { runTacticaLLM, type ChatMessage } from "@/lib/llm";
 
 export async function POST(req: Request) {
   try {
@@ -26,7 +26,7 @@ export async function POST(req: Request) {
     const recordText = String(body.recordText || "").slice(0, 14000);
     const hasImage = Boolean(body.screenshotDataUrl && body.screenshotDataUrl.startsWith("data:image/"));
 
-    const systemPrompt = `You are GAFFER Match Intelligence Engine (Performance Analyst + Head Coach + Chief Scout + Set Piece Coach combined).
+    const systemPrompt = `You are TACTICA Match Intelligence Engine (Performance Analyst + Head Coach + Chief Scout + Set Piece Coach combined).
 You dissect uploaded club match records (CSV/JSON events, match reports, notes, video metadata) and tactical screenshots with surgical precision.
 Deliver a structured, high-craft coaching dossier with these exact sections:
 1. Executive Tactical Diagnosis
@@ -51,7 +51,7 @@ Never fabricate statistics not present in the uploaded data. Never generate bett
         ]
       : textBlock;
 
-    const out = await runGafferLLM({
+    const out = await runTacticaLLM({
       messages: [
         { role: "system", content: systemPrompt },
         { role: "user", content: userContent },

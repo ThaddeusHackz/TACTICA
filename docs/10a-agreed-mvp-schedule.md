@@ -8,7 +8,7 @@
 
 ## 1. Why the Documentation Pack Contained Divergent Timelines
 
-An audit of the GAFFER specification suite identified three overlapping schedule claims that create ambiguity if handed directly to an engineering team or AI coding agent:
+An audit of the TACTICA specification suite identified three overlapping schedule claims that create ambiguity if handed directly to an engineering team or AI coding agent:
 
 | Source Document | Stated MVP Timeline | Stated MVP Agent Count | Critical Structural Bottleneck |
 |---|---|---|---|
@@ -18,9 +18,9 @@ An audit of the GAFFER specification suite identified three overlapping schedule
 | `10-build-roadmap.md` §9 (Solo-Founder Note) | 16 weeks to paid pilot | 3 agents (bought tracking, PDF only) | Contradicts Master Doc §9.2 Fast Path unless explicitly split by headcount. |
 
 ### The Architectural Resolution (Master Doc §9.2 Inverted Dependency Graph)
-Because **GAFFER's analytics, 6-agent LangGraph orchestration, citation validator, and PDF/voice delivery layers operate exclusively on canonical JSON schemas (`events.v1`, `clips.v1`, `metrics.v1`, `report.v1`)**, they do **NOT** depend on finishing the 14-stage GPU CV pipeline first.
+Because **TACTICA's analytics, 6-agent LangGraph orchestration, citation validator, and PDF/voice delivery layers operate exclusively on canonical JSON schemas (`events.v1`, `clips.v1`, `metrics.v1`, `report.v1`)**, they do **NOT** depend on finishing the 14-stage GPU CV pipeline first.
 
-By feeding deterministic open/sample event datasets (**Metrica Sports Sample Data** + **StatsBomb Open Data**) and compliant **YouTube Demo Mode** metadata into the intelligence and delivery layers during Weeks 1–6 while Computer Vision matures on GPU in parallel, GAFFER ships a real, runnable **"One Match, One Report"** product by **Week 6** and full **Club Fixed-Camera Support** by **Week 10**.
+By feeding deterministic open/sample event datasets (**Metrica Sports Sample Data** + **StatsBomb Open Data**) and compliant **YouTube Demo Mode** metadata into the intelligence and delivery layers during Weeks 1–6 while Computer Vision matures on GPU in parallel, TACTICA ships a real, runnable **"One Match, One Report"** product by **Week 6** and full **Club Fixed-Camera Support** by **Week 10**.
 
 ---
 

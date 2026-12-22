@@ -4,7 +4,7 @@ import { agentsRegistry, pilotBundle } from "@/lib/pilot";
 export async function GET() {
   return NextResponse.json({
     status: "ok",
-    service: "gaffer-web-os",
+    service: "tactica-web-os",
     runtime: "vercel-nextjs-15",
     version: "2.1.0",
     api_backend_configured: Boolean(process.env.API_BASE_URL),

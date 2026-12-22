@@ -2,7 +2,7 @@
   "schema_version": "report.v1",
   "report": {
     "id": "rpt_pilot_metrica_g2",
-    "org_id": "org_pilot_gaffer_demo",
+    "org_id": "org_pilot_tactica_demo",
     "match_id": "mtc_pilot_metrica_g2",
     "kind": "match",
     "status": "approved",

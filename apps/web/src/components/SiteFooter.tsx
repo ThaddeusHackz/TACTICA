@@ -13,7 +13,7 @@ export function SiteFooter() {
       <div className="grid gap-8 md:grid-cols-4">
         <div>
           <Link href="/" className="flex items-center gap-2 font-mono text-sm font-bold tracking-[0.2em] text-white">
-            <img src="/brand/gaffer-logo-animated.svg" alt="" width={28} height={28} />TACTICA
+            <img src="/brand/crest.png" alt="" width={28} height={28} />TACTICA
           </Link>
           <p className="mt-3 leading-relaxed">Explore the pilot match in 3D or bring your own images and club records to a football specialist.</p>
           <p className="mt-4 border-l-2 border-crimson pl-3 text-white">Built by Thaddeus Tagoe · Founder of TTECHNOLOGIES</p>

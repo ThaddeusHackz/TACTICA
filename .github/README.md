@@ -1,10 +1,10 @@
-![GAFFER](../apps/web/public/brand/gaffer-logo-animated.svg)
+![TACTICA](../apps/web/public/brand/crest.png)
 
-# GAFFER · Football intelligence
+# TACTICA · Football intelligence
 
 **Which pass changed the match, even if it never became an assist?** Study the build-up on a 105 × 68 m pitch, then check the numbers behind the tactical commentary.
 
-[Open the pitch](https://gaffer-web-dusky.vercel.app) · [19 backroom roles](../config/roles.yaml) · [Pilot match](../evals/pilot_match_pack) · [Engineering guide](../README.md)
+[Open the pitch](https://tactica-web-dusky.vercel.app) · [19 backroom roles](../config/roles.yaml) · [Pilot match](../evals/pilot_match_pack) · [Engineering guide](../README.md)
 
 ## Follow one possession
 

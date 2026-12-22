@@ -1,4 +1,4 @@
-// Role-specific workspace metadata for all 19 GAFFER backroom AI agents.
+// Role-specific workspace metadata for all 19 TACTICA backroom AI agents.
 // Every role opens to a distinct Command Room at /agents/[roleId].
 
 export interface AgentWorkspaceProfile {
@@ -115,7 +115,7 @@ export const AGENT_PROFILES: Record<string, AgentWorkspaceProfile> = {
       "Define the exact tactical profile we need for a press-resistant #6",
       "Spot structural squad weaknesses exposed in high-tempo matches",
       "Build a 5-point scouting rubric separating high-floor vs high-ceiling wingers",
-      "Explain how GAFFER enforces FIFA RSTP Art. 19 U16 minor protection",
+      "Explain how TACTICA enforces FIFA RSTP Art. 19 U16 minor protection",
     ],
   },
   scout: {
@@ -138,7 +138,7 @@ export const AGENT_PROFILES: Record<string, AgentWorkspaceProfile> = {
     quickCommands: [
       "Design a monthly loan progress review template for a 20-year-old midfielder",
       "What tactical KPIs prove a loanee is ready for first-team rotation?",
-      "Explain which footage sources are allowed under GAFFER clip rights rules",
+      "Explain which footage sources are allowed under TACTICA clip rights rules",
       "Identify development drills for a loaned striker playing in a direct system",
     ],
   },
@@ -214,14 +214,14 @@ export const AGENT_PROFILES: Record<string, AgentWorkspaceProfile> = {
     roomTitle: "Clinical Medical Vault (Fail-Closed Gate)",
     pitchFocus: "Strictly locked until GDPR Art. 9 DPIA, clinician sign-off & encryption key",
     signatureSignals: ["FEATURE_MEDICAL=false", "403 Enforced", "Zero AI Diagnosis"],
-    quickCommands: ["Explain GAFFER medical governance boundaries"],
+    quickCommands: ["Explain TACTICA medical governance boundaries"],
   },
   physiotherapist: {
     accent: "crimson",
     roomTitle: "Clinical Physiotherapy Vault (Fail-Closed Gate)",
     pitchFocus: "Strictly locked under FEATURE_MEDICAL=false until clinician governance",
     signatureSignals: ["FEATURE_MEDICAL=false", "403 Enforced", "Clinician Required"],
-    quickCommands: ["Explain GAFFER rehab governance boundaries"],
+    quickCommands: ["Explain TACTICA rehab governance boundaries"],
   },
 };
 

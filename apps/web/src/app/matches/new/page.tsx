@@ -76,7 +76,7 @@ export default function NewMatchUploadStudio() {
   async function runAIAnalysis(e: React.FormEvent) {
     e.preventDefault();
     if (!attested) {
-      setError("You must confirm rights attestation before GAFFER analyzes uploaded club footage or records.");
+      setError("You must confirm rights attestation before TACTICA analyzes uploaded club footage or records.");
       return;
     }
     setBusy(true);
@@ -116,14 +116,14 @@ export default function NewMatchUploadStudio() {
           Upload Match Film, Club Records &amp; Tactical Screenshots
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-muted">
-          Feed GAFFER your own club videos, CSV/JSON event exports, scouting reports, or freeze-frame tactical screenshots. Ask how to expose opponent weaknesses, fix player habits, or build tomorrow&apos;s training session.
+          Feed TACTICA your own club videos, CSV/JSON event exports, scouting reports, or freeze-frame tactical screenshots. Ask how to expose opponent weaknesses, fix player habits, or build tomorrow&apos;s training session.
         </p>
       </div>
 
       <form onSubmit={runAIAnalysis} className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-7">
           {/* Mandatory Rights Attestation */}
-          <div className="gaffer-glass rounded-2xl border border-gold/40 p-5">
+          <div className="tactica-glass rounded-2xl border border-gold/40 p-5">
             <div className="flex items-center gap-2 font-mono text-xs font-semibold uppercase tracking-wider text-gold">
               <ShieldAlert className="h-4 w-4 text-crimson" />
               Step 1: Mandatory Rights Attestation
@@ -162,7 +162,7 @@ export default function NewMatchUploadStudio() {
           </div>
 
           {/* Multimodal Upload Dropzone */}
-          <div className="gaffer-glass rounded-2xl border border-border p-5">
+          <div className="tactica-glass rounded-2xl border border-border p-5">
             <div className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
               Step 2: Attach Video, CSV/JSON/TXT Records, or Tactical Screenshot
             </div>
@@ -218,9 +218,9 @@ export default function NewMatchUploadStudio() {
 
         {/* Step 3: Tactical Question & Launch */}
         <div className="space-y-5 lg:col-span-5">
-          <div className="gaffer-glass rounded-2xl border border-border p-5">
+          <div className="tactica-glass rounded-2xl border border-border p-5">
             <div className="font-mono text-xs font-semibold uppercase tracking-wider text-emeraldAccent">
-              Step 3: Direct GAFFER&apos;s Analysis
+              Step 3: Direct TACTICA&apos;s Analysis
             </div>
             <label className="mt-3 block font-mono text-[11px] text-muted">Focus Area</label>
             <input
@@ -256,7 +256,7 @@ export default function NewMatchUploadStudio() {
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-crimson px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-gold hover:text-canvas disabled:opacity-45"
             >
               <Sparkles className="h-4 w-4" />
-              {busy ? "Dissecting Footage & Records..." : "Run GAFFER Tactical & Player Dissection"}
+              {busy ? "Dissecting Footage & Records..." : "Run TACTICA Tactical & Player Dissection"}
             </button>
 
             {presignInfo && (
@@ -266,7 +266,7 @@ export default function NewMatchUploadStudio() {
             )}
           </div>
 
-          <div className="gaffer-glass rounded-2xl border border-border p-4 text-xs text-muted">
+          <div className="tactica-glass rounded-2xl border border-border p-4 text-xs text-muted">
             <div className="font-mono text-[11px] font-semibold uppercase text-white">Continue With a Dedicated Agent</div>
             <p className="mt-1">Want deeper position-specific follow-up? Jump straight into any of the 19 specialist rooms:</p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -280,11 +280,11 @@ export default function NewMatchUploadStudio() {
       </form>
 
       {analysis && (
-        <section className="gaffer-glass mt-8 rounded-2xl border border-emeraldAccent/50 p-6">
+        <section className="tactica-glass mt-8 rounded-2xl border border-emeraldAccent/50 p-6">
           <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
             <div className="flex items-center gap-2 text-emeraldAccent">
               <CheckCircle2 className="h-5 w-5" />
-              <h2 className="font-serif text-xl font-semibold text-white">GAFFER Tactical Intelligence Dossier</h2>
+              <h2 className="font-serif text-xl font-semibold text-white">TACTICA Tactical Intelligence Dossier</h2>
             </div>
             <span className="font-mono text-[11px] text-gold">
               {analysis.provider} · {analysis.model} {analysis.usedVision ? "· Vision Active" : ""}

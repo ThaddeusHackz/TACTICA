@@ -30,7 +30,7 @@ export default function AgentWorkspaceRoom() {
     return (
       <div className="mx-auto max-w-4xl px-4 py-16 text-center">
         <h1 className="font-serif text-3xl text-white">Agent room not found</h1>
-        <p className="mt-2 text-sm text-muted">Pick any of the 19 GAFFER backroom agents from the directory.</p>
+        <p className="mt-2 text-sm text-muted">Pick any of the 19 TACTICA backroom agents from the directory.</p>
         <Link href="/agents" className="mt-6 inline-flex items-center gap-2 rounded-lg bg-gold px-4 py-2 text-xs font-semibold text-canvas">
           <ArrowLeft className="h-4 w-4" /> Back to all 19 agents
         </Link>
@@ -119,7 +119,7 @@ export default function AgentWorkspaceRoom() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <aside className="hidden lg:col-span-3 lg:block">
-          <div className="gaffer-glass rounded-xl p-3">
+          <div className="tactica-glass rounded-xl p-3">
             <div className="mb-2 px-2 font-mono text-[10px] font-semibold uppercase tracking-widest text-gold">
               Switch Agent Room (19)
             </div>
@@ -146,7 +146,7 @@ export default function AgentWorkspaceRoom() {
         </aside>
 
         <div className="space-y-5 lg:col-span-9">
-          <header className={`gaffer-glass rounded-2xl border p-6 ${accentBorder}`}>
+          <header className={`tactica-glass rounded-2xl border p-6 ${accentBorder}`}>
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <div className={`font-mono text-xs font-semibold uppercase tracking-widest ${accentText}`}>
@@ -185,7 +185,7 @@ export default function AgentWorkspaceRoom() {
             </div>
           </header>
 
-          <section className="gaffer-glass rounded-xl p-4">
+          <section className="tactica-glass rounded-xl p-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="font-mono text-xs font-semibold uppercase tracking-wider text-white">
@@ -210,7 +210,7 @@ export default function AgentWorkspaceRoom() {
             />
           </section>
 
-          <section className="gaffer-glass flex flex-col overflow-hidden rounded-2xl border border-border">
+          <section className="tactica-glass flex flex-col overflow-hidden rounded-2xl border border-border">
             <div className="flex items-center justify-between border-b border-border bg-charcoal/90 px-5 py-3">
               <div className="flex items-center gap-2">
                 <Sparkles className={`h-4 w-4 ${accentText}`} />

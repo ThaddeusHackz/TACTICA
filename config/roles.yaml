@@ -1,5 +1,5 @@
 # =============================================================================
-# GAFFER — Agent Registry
+# TACTICA — Agent Registry
 # Source of truth for the AI backroom staff.
 # Paired with: config/tools.yaml & docs/05a-tool-permissions-contract.md
 # Autonomy: L0 suggest | L1 draft+approve | L2 execute+approve | L3 autonomous

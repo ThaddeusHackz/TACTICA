@@ -6,10 +6,10 @@ import { Send, Volume2, X } from 'lucide-react';
 
 type Msg = { role: 'user' | 'assistant'; content: string; audioUrl?: string; meta?: string };
 const prompts = ['Explain xG, xT, VAEP and PPDA', 'Which specialist can help beat a 4-3-3 press?', 'How do I upload match film and records?', 'How should I review the Metrica pilot match?'];
-const crest = <img src="/brand/tactica-logo-animated.svg" alt="" width={30} height={30} />;
+const crest = <img src="/brand/crest.png" alt="" width={30} height={30} />;
 
 // Keep the existing named export for layout imports.
-export function GafferCopilot() {
+export function TacticaCopilot() {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);

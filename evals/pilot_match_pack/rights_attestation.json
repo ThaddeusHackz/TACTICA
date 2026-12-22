@@ -2,7 +2,7 @@
   "schema_version": "rights_attestations.v1",
   "attestation": {
     "id": "rat_pilot_metrica_g2",
-    "org_id": "org_pilot_gaffer_demo",
+    "org_id": "org_pilot_tactica_demo",
     "asset_id": "ast_pilot_metrica_g2_events",
     "asserted_by": "00000000-0000-4000-8000-000000000001",
     "source_type": "open_dataset",
@@ -15,7 +15,7 @@
   },
   "asset": {
     "id": "ast_pilot_metrica_g2_events",
-    "org_id": "org_pilot_gaffer_demo",
+    "org_id": "org_pilot_tactica_demo",
     "match_id": "mtc_pilot_metrica_g2",
     "kind": "open_event_tracking_sample",
     "storage_key": "evals/pilot_match_pack/source/Sample_Game_2_RawEventsData.csv",
@@ -25,8 +25,8 @@
     "status": "verified"
   },
   "derived_artifact_sha256": {
-    "events_expected.json": "ba91d28413428ea018a77f1e2944d873498c69bdc4838ecfe4e6d7401804b793",
-    "clips_manifest.json": "654fce80c50590a64cf00ea85dca4fc47608a616a8f50d729a50c806ffa1ce89",
-    "metrics_computed.json": "74e27992576f19437b5ff14ec455ca2746ad6a7e4f135fa35d353278de362b7e"
+    "events_expected.json": "91d3c044d191055281cb52733147eeb73b9fe11925e2a3046679d25afe1bfda3",
+    "clips_manifest.json": "3362bfcef614de33232cb2f6e8fef142a4a6417a4029503b90aa0d4599fd75d4",
+    "metrics_computed.json": "97daab1ed73f1269d285ba8ee3254a11ea23175ba5cbbececd4819299e82394f"
   }
 }

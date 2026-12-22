@@ -23,7 +23,7 @@ export default function ArchitecturePage() {
           Deterministic Football Intelligence Stack
         </h1>
         <p className="mt-1.5 max-w-3xl text-sm text-muted">
-          GAFFER separates real-time user surfaces on Vercel from heavy Python/FFmpeg/LangGraph compute on
+          TACTICA separates real-time user surfaces on Vercel from heavy Python/FFmpeg/LangGraph compute on
           Render and serverless GPU perception on Modal/RunPod, anchored by EU PostgreSQL FORCE RLS.
         </p>
       </div>
@@ -32,7 +32,7 @@ export default function ArchitecturePage() {
         {[
           {
             icon: Cpu,
-            title: "Vercel — GAFFER Web OS (apps/web)",
+            title: "Vercel — TACTICA Web OS (apps/web)",
             items: [
               "Next.js 15 App Router, TypeScript strict, Three.js WebGL2 3D pitch engine",
               "Zero-login /demo Pilot Match Explorer backed by real 1,941-event Metrica bundle",
