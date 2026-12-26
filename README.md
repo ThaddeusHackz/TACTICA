@@ -1,3 +1,9 @@
+<p align="center"><img src="docs/readme/banner.svg" alt="TACTICA. Football intelligence for coaches and analysts." width="100%"></p>
+
+<p align="center"><a href="https://tactica-football-os.vercel.app"><b>Open the live site</b></a></p>
+
+<p align="center"><a href="https://tactica-football-os.vercel.app"><img src="docs/readme/preview.gif" alt="TACTICA interface in motion" width="85%"></a></p>
+
 <img src="apps/web/public/brand/wordmark.jpg" alt="TACTICA" width="100%" />
 
 # TACTICA · Football intelligence for coaches and analysts
