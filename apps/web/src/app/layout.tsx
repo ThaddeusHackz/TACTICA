@@ -5,6 +5,7 @@ import { TopNav } from '@/components/TopNav';
 import { SiteFooter } from '@/components/SiteFooter';
 import { TacticaCopilot as Copilot } from '@/components/TacticaCopilot';
 import { MotionLayer } from '@/components/MotionLayer';
+import { SignatureMotion } from '@/components/SignatureMotion';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', fallback: ['Arial','sans-serif'] });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap', fallback: ['Georgia','serif'] });
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         TACTICA
       </div>
       <MotionLayer />
+      <SignatureMotion />
       <TopNav />
       <main className="relative z-[1] flex-1">{children}</main>
       <SiteFooter />
