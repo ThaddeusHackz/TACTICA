@@ -1,7 +1,10 @@
 import { NextResponse } from "next/server";
+import { rateLimited } from "@/lib/rate-limit";
 import { runTacticaLLM, type ChatMessage } from "@/lib/llm";
 
 export async function POST(req: Request) {
+  const limited = rateLimited(req, "analyze", 6);
+  if (limited) return limited;
   try {
     const body = (await req.json()) as {
       title?: string;

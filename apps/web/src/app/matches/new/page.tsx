@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { IntakePanel } from "@/components/IntakePanel";
 import { CheckCircle2, FileText, Film, Image as ImageIcon, ShieldAlert, Sparkles, Upload } from "lucide-react";
 
 const RIGHTS_TYPES = [
@@ -110,15 +111,17 @@ export default function NewMatchUploadStudio() {
     <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
       <div className="border-b border-border pb-6">
         <p className="font-mono text-xs font-semibold uppercase tracking-widest text-gold">
-          RIGHTS-ATTESTED INGEST &amp; MULTIMODAL AI COACHING STUDIO
+          Intake preview: video is registered, not analysed
         </p>
         <h1 className="mt-1 font-serif text-3xl font-semibold text-white">
-          Upload Match Film, Club Records &amp; Tactical Screenshots
+          Bring Match Records and Tactical Screenshots
         </h1>
         <p className="mt-2 max-w-3xl text-sm text-muted">
           Feed TACTICA your own club videos, CSV/JSON event exports, scouting reports, or freeze-frame tactical screenshots. Ask how to expose opponent weaknesses, fix player habits, or build tomorrow&apos;s training session.
         </p>
       </div>
+
+      <IntakePanel />
 
       <form onSubmit={runAIAnalysis} className="mt-7 grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-5 lg:col-span-7">

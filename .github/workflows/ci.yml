@@ -41,6 +41,8 @@ jobs:
           if [ -f apps/web/package.json ]; then
             cd apps/web
             npm install --no-audit --no-fund
+            node --experimental-strip-types scripts/test-guards.mjs
+            node scripts/build-pilot-windows.mjs --check
             npm run typecheck
             npm run build
           fi

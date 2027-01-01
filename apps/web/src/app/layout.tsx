@@ -4,8 +4,7 @@ import './globals.css';
 import { TopNav } from '@/components/TopNav';
 import { SiteFooter } from '@/components/SiteFooter';
 import { TacticaCopilot as Copilot } from '@/components/TacticaCopilot';
-import { MotionLayer } from '@/components/MotionLayer';
-import { SignatureMotion } from '@/components/SignatureMotion';
+import { ChromeEffects } from '@/components/ChromeEffects';
 
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap', fallback: ['Arial','sans-serif'] });
 const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap', fallback: ['Georgia','serif'] });
@@ -32,20 +31,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return <html lang="en" className={`${inter.variable} ${playfair.variable} ${mono.variable}`}>
     <body className="flex min-h-screen flex-col bg-canvas font-sans text-ink antialiased">
-      <style>{`
-        .tactica-intro { display:none }
-        @media screen and (prefers-reduced-motion:no-preference) {
-          .tactica-intro { display:grid; place-content:center; justify-items:center; gap:16px; position:fixed; inset:0; z-index:9999; background:#10151b; color:white; pointer-events:none; font:700 1.5rem var(--font-inter),sans-serif; letter-spacing:.18em; visibility:hidden; animation:tacticaReveal 1.2s both }
-          body:focus-within .tactica-intro { display:none }
-          @keyframes tacticaReveal { 0%,70% { visibility:visible; opacity:1 } 100% { visibility:hidden; opacity:0 } }
-        }
-      `}</style>
-      <div aria-hidden="true" className="tactica-intro">
-        <span style={{width:96,height:96,background:'center/contain no-repeat url(/brand/crest.png)'}} />
-        TACTICA
-      </div>
-      <MotionLayer />
-      <SignatureMotion />
+      <ChromeEffects />
       <TopNav />
       <main className="relative z-[1] flex-1">{children}</main>
       <SiteFooter />

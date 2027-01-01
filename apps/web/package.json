@@ -15,14 +15,17 @@
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.49.1",
+    "drizzle-orm": "^0.45.4",
     "lucide-react": "^0.469.0",
     "next": "15.5.29",
+    "pg": "^8.23.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "three": "^0.172.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.2",
+    "@types/pg": "^8.23.1",
     "@types/react": "^19.0.1",
     "@types/react-dom": "^19.0.1",
     "@types/three": "^0.172.0",

@@ -111,7 +111,7 @@ export function EvidenceDrawer({ citation, onClose }: EvidenceDrawerProps) {
                 <div className="rounded border border-border bg-canvas p-2.5">
                   <span className="block text-[10px] text-muted">START (M)</span>
                   <span className="text-ink">
-                    {eventObj.start_x?.toFixed(1) ?? "—"}, {eventObj.start_y?.toFixed(1) ?? "—"}
+                    {eventObj.start_x?.toFixed(1) ?? "-"}, {eventObj.start_y?.toFixed(1) ?? "-"}
                   </span>
                 </div>
                 <div className="rounded border border-border bg-canvas p-2.5">
