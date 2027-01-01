@@ -43,10 +43,25 @@ export function unsupportedSpacing(text: string): string | null {
     new RegExp(`\\d+(?:\\.\\d+)?[\\s\\u00a0\\u202f-]*${unit}\\s+(?:away|apart|behind|between|off|from)\\b`, "i"),
     new RegExp(`\\b(?:defender|player|presser|cover|teammate|runner)s?\\s+(?:(?:was|is|were|are)\\s+)?within\\s*[~≈]?\\s*\\d+(?:\\.\\d+)?[\\s\\u00a0\\u202f-]*${unit}\\b`, "i"),
     new RegExp(`\\b(?:gap|distance) of\\s*[~≈]?\\s*\\d+(?:\\.\\d+)?[\\s\\u00a0\\u202f-]*${unit}\\b`, "i"),
+    new RegExp(`[~≈]?\\s*\\d+(?:\\.\\d+)?[\\s\\u00a0\\u202f-]*${unit}\\s+of\\s+(?:free\\s+|open\\s+)?space\\b`, "i"),
   ];
   for (const p of patterns) {
     const hit = text.match(p);
     if (hit) return hit[0];
+  }
+  return null;
+}
+
+/**
+ * Statements about what unseen players did or failed to do. A sentence that says the record cannot
+ * show it, or asks for it to be checked, is allowed.
+ */
+export function unsupportedOffBall(text: string): string | null {
+  const claim = /\b(?:did(?:\s+not|n['\u2019]t)\s+have|lacked|(?:a\s+|the\s+)?lack\s+of|failed\s+to\s+(?:close|block|cover|track)|there\s+was\s+no|left\s+(?:unmarked|unsupported|free))\b[^.!?\n]{0,80}?\b(?:passing\s+lanes?|second[\s\u2011-]*(?:line|presser|defender)|cover(?:ing)?|midfield(?:er)?|marker|runner)\b/i;
+  const hedge = /\b(?:cannot|can['\u2019]t|not\s+(?:in|recorded|shown|known)|whether|if\s|needs?\s+video|check|verify|unknown)/i;
+  for (const sentence of text.split(/(?<=[.!?])\s+|\n+/)) {
+    const hit = sentence.match(claim);
+    if (hit && !hedge.test(sentence)) return hit[0];
   }
   return null;
 }

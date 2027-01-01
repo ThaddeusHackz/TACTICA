@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { agentsRegistry, pilotBundle } from "@/lib/pilot";
 import { runTacticaLLM, synthesizeVoiceBrief, webResearch, type ChatMessage } from "@/lib/llm";
-import { checkCitations, unsupportedSpacing } from "@/lib/citations";
+import { checkCitations, unsupportedOffBall, unsupportedSpacing } from "@/lib/citations";
 import { rateLimited } from "@/lib/rate-limit";
 import { PILOT_WINDOWS } from "@/lib/landing/pilot-windows";
 
@@ -88,7 +88,9 @@ export async function POST(req: Request) {
     const bad = !note && !image ? checkCitations(reply, known).invalid : [];
     if (bad.length) return `it cited evidence that does not exist (${bad.slice(0, 3).join(" ")})`;
     const spacing = pilot ? unsupportedSpacing(reply) : null;
-    return spacing ? `it claimed player spacing ("${spacing}") that the pilot record does not contain` : null;
+    if (spacing) return `it claimed player spacing ("${spacing}") that the pilot record does not contain`;
+    const offBall = pilot ? unsupportedOffBall(reply) : null;
+    return offBall ? `it described off-ball play ("${offBall}") that the pilot record does not contain` : null;
   };
   let out = await runTacticaLLM({ messages, needsVision: !!image });
   if (!out.ok) return fail(out.error || "Analysis unavailable.", 502);

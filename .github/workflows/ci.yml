@@ -44,6 +44,7 @@ jobs:
             node --experimental-strip-types scripts/test-guards.mjs
             node scripts/build-pilot-windows.mjs --check
             npm run typecheck
+            node --experimental-strip-types scripts/test-stats.mjs
             npm run build
           fi
 

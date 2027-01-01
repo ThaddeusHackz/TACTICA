@@ -296,4 +296,13 @@ const tools = rawTools.map((t) => ({
 }));
 
 fs.writeFileSync(path.join(OUT_DIR, "agentsRegistry.json"), JSON.stringify({ agents, tools }));
+// Compact rows for the deterministic player cards and Numbers Desk.
+const rows = allEvents.map((e) => ({
+  id: e.id, period: e.period, ms: e.video_ms, team: e.team_id, player: e.player_id,
+  type: e.type, outcome: e.outcome, x: e.start_x, endX: e.end_x,
+  to: e.attributes?.recipient_player_id ?? null, xg: e.attributes?.xg ?? null, review: e.review_status, confidence: e.confidence,
+}));
+const clipRanges = (clipsRaw.clips || []).map((c) => ({ id: c.id, start: c.start_ms, end: c.end_ms }));
+fs.writeFileSync(path.join(OUT_DIR, "matchEvents.json"), JSON.stringify({ events: rows, clips: clipRanges }));
+
 console.log(`[sync-pilot-data] Synced ${agents.length} agents, ${tools.length} tools, ${allEvents.length} events.`);

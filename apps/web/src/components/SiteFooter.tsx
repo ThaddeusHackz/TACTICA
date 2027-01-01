@@ -2,6 +2,7 @@ import Link from 'next/link';
 
 const workspace = [
   ['/demo', '3D Pilot Match Explorer'], ['/agents', '19 Specialist Rooms'],
+  ['/players', 'Player Cards'], ['/numbers', 'Numbers Desk'], ['/replay', 'Replay the Press'],
   ['/evidence', 'Evidence Workspace'], ['/matches/new', 'Upload Film & Records'],
   ['/matches', 'Match Library'], ['/qa', 'Analyst QA Console'],
 ];
