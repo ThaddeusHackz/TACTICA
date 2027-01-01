@@ -200,6 +200,8 @@ export default function RoomClient({ roleId }: { roleId: string }) {
             <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-muted">{contract.room} · first question</p>
             <h2 id="room-question" className="mt-1 font-serif text-2xl font-semibold text-ink">{contract.question}</h2>
             <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted">{contract.workbench}</p>
+            {["data_analyst", "performance_analyst"].includes(roleId) && <Link href="/numbers" className="mt-2 inline-block text-sm font-semibold text-ink underline">Open the Numbers Desk</Link>}
+            {["scout", "chief_scout", "first_team_coach_attack", "first_team_coach_defence"].includes(roleId) && <Link href="/players" className="mt-2 inline-block text-sm font-semibold text-ink underline">Open pilot player cards</Link>}
             <dl className="mt-3 grid gap-2 text-xs sm:grid-cols-3">
               <div><dt className="text-muted">Deliverable</dt><dd className="font-mono font-semibold text-ink">{contract.deliverable}</dd></div>
               <div><dt className="text-muted">Review owner</dt><dd className="font-semibold text-ink">{contract.owner}</dd></div>
