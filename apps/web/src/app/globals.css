@@ -238,3 +238,12 @@ button:active, a.rounded-xl:active, a.rounded-md:active { transform: scale(.97);
   .no-print, .tactica-progress, .tactica-spotlight, .tactica-cursor-ball, .tactica-particles { display: none !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
 }
+
+/* Landing brand intro: decorative, never takes pointer events, off for reduced motion. */
+.tactica-intro { display: none; }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .tactica-intro { display: grid; place-content: center; justify-items: center; gap: 16px; position: fixed; inset: 0; z-index: 9999; background: #10151b; color: #fff; pointer-events: none; font: 700 1.5rem var(--font-inter), sans-serif; letter-spacing: .18em; animation: tacticaIntro 1.2s both; }
+  body:focus-within .tactica-intro { display: none; }
+}
+.tactica-intro-crest { width: 96px; height: 96px; background: center / contain no-repeat url(/brand/crest.png); }
+@keyframes tacticaIntro { 0%, 70% { visibility: visible; opacity: 1; } 100% { visibility: hidden; opacity: 0; } }

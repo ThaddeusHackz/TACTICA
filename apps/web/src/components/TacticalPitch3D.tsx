@@ -452,7 +452,9 @@ export function TacticalPitch3D({
       const x = currentCam.radius * Math.sin(currentCam.phi) * Math.sin(currentCam.theta);
       const y = currentCam.radius * Math.cos(currentCam.phi);
       const z = currentCam.radius * Math.sin(currentCam.phi) * Math.cos(currentCam.theta);
-      camera.position.set(x, y, z);
+      // Pull back on narrow panels so both goals stay in view.
+      const fit = Math.max(1, 1.75 / camera.aspect);
+      camera.position.set(x * fit, y * fit, z * fit);
       camera.lookAt(0, 0.1, 0);
 
       animatedPulses.forEach((p) => {

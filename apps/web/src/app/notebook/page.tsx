@@ -33,7 +33,7 @@ export default function NotebookPage() {
       {items === null && <p role="status" className="mt-6 text-sm">Loading...</p>}
       {items?.length === 0 && (
         <p className="mt-6 rounded-xl border border-border p-5 text-sm">
-          No decisions yet. <Link href="/#tl-decide" className="underline">Compare the two pilot moments and save one.</Link>
+          No decisions yet. <Link href="/replay#tl-decide" className="underline">Compare the two pilot moments and save one.</Link>
         </p>
       )}
       <ul className="mt-6 space-y-4">
