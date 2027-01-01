@@ -22,3 +22,8 @@ html body :is(.tactica-gradient-text,main h1 .text-gold,main h2 .text-gold) {
 @media print, (forced-colors: active) {
   html body :is(.tactica-gradient-text,main h1 .text-gold,main h2 .text-gold) { background: none; color: CanvasText; }
 }
+
+/* Gold stays bright as a fill; as text it needs a darker amber to pass 4.5:1 on white and gold tints. */
+html body :is(.text-gold, .text-brass, .hover\:text-gold:hover, .hover\:text-brass:hover),
+html body .group:hover .group-hover\:text-gold { color: #754d00; }
+html body :is(.bg-brass, .bg-gold).text-charcoal, html body .bg-brass .text-charcoal { color: #0b0f14; }
