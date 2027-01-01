@@ -1,0 +1,22 @@
+// Deterministic checks for the answer guards and file signatures. Run with: node --experimental-strip-types
+import assert from "node:assert/strict";
+import { checkCitations, unsupportedSpacing } from "../src/lib/citations.ts";
+import { identify } from "../src/lib/file-signature.ts";
+
+const known = { events: new Set(["evt_pilot_0824"]), clips: new Set(["clp_pilot_002"]), metrics: new Set(["ppda"]), urls: new Set() };
+assert.equal(checkCitations("[E:evt_pilot_0824] [ C:clp_pilot_002 @ 35:22] [M:ppda]", known).status, "verified");
+assert.equal(checkCitations("[E:evt_pilot_9999]", known).status, "unverified");
+assert.equal(checkCitations("[ C:clp_made_up @ 1:00]", known).status, "unverified");
+assert.equal(checkCitations("no markers", known).status, "none");
+assert.equal(checkCitations("[ C:clp_pilot_002 @ 35:07 ; E:evt_pilot_0824 ]", known).status, "verified");
+assert.equal(checkCitations("[C:clp_pilot_002; E:evt_pilot_1]", known).status, "unverified");
+assert.ok(unsupportedSpacing("the second defender was ~12 m away"));
+assert.ok(unsupportedSpacing("an immediate cover defender within ~6\u202fm"));
+assert.equal(unsupportedSpacing("win it back within 30 m of goal"), null);
+assert.equal(unsupportedSpacing("6v4 in a 40 x 35 m area, then 5 passes"), null);
+const bytes = (s) => new TextEncoder().encode(s);
+assert.ok("error" in identify("fake.mp4", bytes("not a video")));
+assert.equal(identify("a.mp4", bytes("\0\0\0\x18ftypisom")).kind, "video");
+assert.equal(identify("a.csv", bytes("a,b\n1,2\n")).kind, "records");
+assert.ok("error" in identify("a.png", bytes("%PDF-1.7")));
+console.log("Guards pass.");

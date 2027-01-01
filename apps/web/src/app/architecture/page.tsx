@@ -32,7 +32,7 @@ export default function ArchitecturePage() {
         {[
           {
             icon: Cpu,
-            title: "Vercel — TACTICA Web OS (apps/web)",
+            title: "Vercel: TACTICA Web OS (apps/web)",
             items: [
               "Next.js 15 App Router, TypeScript strict, Three.js WebGL2 3D pitch engine",
               "Zero-login /demo Pilot Match Explorer backed by real 1,941-event Metrica bundle",
@@ -42,7 +42,7 @@ export default function ArchitecturePage() {
           },
           {
             icon: Server,
-            title: "Render — FastAPI Core & CPU Workers (apps/api, services/*)",
+            title: "Render: FastAPI Core & CPU Workers (apps/api, services/*)",
             items: [
               "FastAPI REST + SSE gateway (RFC 7807 Problem Details + tenant RLS context)",
               "Deterministic Analytics Engine (LightGBM xG, 12×8 xT, VAEP, PPDA, 64d pgvector)",
@@ -64,7 +64,7 @@ export default function ArchitecturePage() {
             icon: ShieldCheck,
             title: "Verified v2.1 Model Pins & Hard Guardrails",
             items: [
-              "Primary LLM: gemini-3.8-flash · Deep Synthesis: gemini-3.1-pro-preview · Embeddings: gemini-embedding-2",
+              "Text: Groq, then Gemini, OpenRouter and other configured fallbacks · Speech to text: Whisper on Groq",
               "Groq STT: whisper-large-v3-turbo · Fallback LLM: openai/gpt-oss-120b / 20b",
               "TTS: eleven_v4_turbo (SHA-256 cached in R2) · Hard LLM ceiling <= $0.60 / match",
               "Automated CI: 30/30 Pilot Validation + 11/11 Red-Team Pytest + Next.js Build + Gitleaks",

@@ -804,7 +804,7 @@ export function DemoWorkspace() {
                     <span className="text-muted">{playerDisplayName(ev.player_id)}</span>
                   </div>
                   <span className="text-[10px] text-muted">
-                    {ev.outcome || "—"} · {ev.confidence.toFixed(2)}
+                    {ev.outcome || "-"} · {ev.confidence.toFixed(2)}
                   </span>
                 </button>
               ))}

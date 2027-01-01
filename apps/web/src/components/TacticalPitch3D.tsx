@@ -32,7 +32,7 @@ export function TacticalPitch3D({
   const [preset, setPreset] = useState<CameraPreset>("broadcast");
   const [webglError, setWebglError] = useState(false);
   const [activeCaption, setActiveCaption] = useState(
-    "24 verified shots (5 goals) from Metrica Sample Game 2 — Home 3–2 Away (1.827 vs 1.981 xG)"
+    "24 verified shots (5 goals) from Metrica Sample Game 2. Home 3–2 Away (1.827 vs 1.981 xG)"
   );
 
   const cameraTargetRef = useRef<{ theta: number; phi: number; radius: number }>({
@@ -559,7 +559,7 @@ export function TacticalPitch3D({
         {webglError ? (
           <div className="flex h-full flex-col items-center justify-center bg-surface p-6 text-center">
             <p className="font-mono text-xs text-parchment">
-              WebGL context unavailable in this browser — interactive 2D vector telemetry active on /demo.
+              WebGL context unavailable in this browser. Interactive 2D vector telemetry active on /demo.
             </p>
           </div>
         ) : (

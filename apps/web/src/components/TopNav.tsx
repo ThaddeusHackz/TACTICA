@@ -7,8 +7,8 @@ import { Menu, X } from 'lucide-react';
 
 const links = [
   ['/demo', 'Pilot match'], ['/agents', 'Backroom staff'], ['/evidence', 'Evidence'],
-  ['/matches/new', 'Upload & Train'], ['/matches', 'Match Lab'], ['/qa', 'QA Console'],
-  ['/architecture', 'Architecture'], ['/settings', 'Settings'],
+  ['/matches/new', 'Bring a match'], ['/matches', 'Match Lab'], ['/qa', 'QA Console'],
+  ['/notebook', 'Notebook'], ['/architecture', 'Architecture'], ['/settings', 'Settings'],
 ];
 
 export function TopNav() {

@@ -144,8 +144,16 @@ fs.writeFileSync(
   })
 );
 
+/** Fold YAML block scalars ("key: >" plus indented lines) onto one line before parsing. */
+function foldBlockScalars(text) {
+  return text.replace(
+    /^( +)([A-Za-z0-9_]+):[ \t]*[>|][-+]?[ \t]*\n((?:\1[ \t]+\S.*\n)+)/gm,
+    (_, indent, key, body) => `${indent}${key}: ${body.split("\n").map((l) => l.trim()).filter(Boolean).join(" ")}\n`,
+  );
+}
+
 function parseSimpleYamlList(filePath, sectionKey) {
-  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+  const lines = foldBlockScalars(fs.readFileSync(filePath, "utf8")).split(/\r?\n/);
   const items = [];
   let inSection = false;
   let current = null;
@@ -199,7 +207,7 @@ function parseSimpleYamlList(filePath, sectionKey) {
 }
 
 function parseSimpleYamlMap(filePath, sectionKey) {
-  const lines = fs.readFileSync(filePath, "utf8").split(/\r?\n/);
+  const lines = foldBlockScalars(fs.readFileSync(filePath, "utf8")).split(/\r?\n/);
   const items = [];
   let inSection = false;
   let current = null;

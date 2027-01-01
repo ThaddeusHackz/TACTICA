@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Compliance & Legal Boundaries — TACTICA OS",
+  title: "Compliance & Legal Boundaries | TACTICA",
 };
 
 export default function LegalPage() {
@@ -12,7 +12,7 @@ export default function LegalPage() {
         Hard Compliance Boundaries
       </h1>
       <p className="mt-3 text-sm text-muted">
-        TACTICA enforces legal and sporting-governance constraints in code — not merely in documentation.
+        TACTICA enforces legal and sporting-governance constraints in code, not merely in documentation.
       </p>
 
       <div className="mt-8 space-y-5">

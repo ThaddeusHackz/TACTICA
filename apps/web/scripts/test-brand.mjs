@@ -35,11 +35,9 @@ test('film is user controlled and has a static poster', () => {
   assert.doesNotMatch(video, /autoplay/i);
 });
 
-test('startup overlay stays decorative, nonblocking and reduced-motion aware', () => {
-  assert.match(layout, /aria-hidden="true" className="tactica-intro"/);
-  assert.match(layout, /pointer-events:none/);
-  assert.match(layout, /prefers-reduced-motion:no-preference/);
-  assert.match(layout, /body:focus-within/);
+test('no startup overlay or loading curtain blocks the first question', () => {
+  assert.doesNotMatch(layout, /tactica-intro|position:fixed/);
+  assert.match(read('src/components/landing/Landing.tsx'), /Where did our press break\?/);
 });
 
 test('metadata identifies TACTICA without inventing a new deployment URL', () => {

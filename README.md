@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://tactica-football-os.vercel.app"><b>Open the live site</b></a></p>
 
-<p align="center"><a href="https://tactica-football-os.vercel.app"><img src="docs/readme/preview.gif" alt="TACTICA interface in motion" width="85%"></a></p>
+<p align="center"><a href="https://tactica-football-os.vercel.app"><img src="docs/readme/landing.png" alt="TACTICA landing page: the 35:22 Away counter traced on a 3D pitch" width="85%"></a></p>
 
 <img src="apps/web/public/brand/wordmark.jpg" alt="TACTICA" width="100%" />
 
@@ -13,6 +13,20 @@
 TACTICA puts match events, a 3D pitch and 19 specialist perspectives in one workspace. Start with the pilot match, follow a claim back to its source, then try the same review with your own records.
 
 [Brand film](apps/web/public/brand/reel.mp4) · [Pilot report](evals/pilot_match_pack/coach_reviewed_report.md) · [Run locally](#local-development) · [Architecture](#repository-map) · [Apache 2.0](LICENSE)
+
+## What works today
+
+| Capability | State |
+|:--|:--|
+| Landing replay of two recorded pilot windows (3D, 2D fallback, reduced motion) | Works without any key. Built from the event record, not footage. |
+| 19 specialist rooms with their first question, deliverable and review owner | Rooms open at `/agents/{id}`. Medical rooms stay locked. |
+| Ask TACTICA side guide, typed or spoken | Needs a text provider key. Voice input needs `GROQ_API_KEY`. |
+| Citation and player-spacing checks on generated answers | One retry, then the answer is withheld. These checks do not prove an answer is right. |
+| File intake | Checks file signature and fingerprint. Does not analyse video. |
+| Repeat-pattern notebook | Saved in the browser, or in Postgres when `DATABASE_URL` is set. |
+| Automated video analysis, live feeds, private model training | Not built. |
+
+No-key start: `cd apps/web && npm install && npm run dev`, then open the home page.
 
 ## The first 23 seconds to study
 
@@ -30,7 +44,8 @@ At **07:45**, Player 7 wins the ball. Eight passes later, at **08:08**, Player 1
 | [/demo](http://localhost:3000/demo) | Inspect the pilot match on the pitch. |
 | [/agents](http://localhost:3000/agents) | Ask an attacking coach and a defensive coach about the same move. |
 | [/evidence](http://localhost:3000/evidence) | Bring a still or event record and ask what it can establish. |
-| [/matches/new](http://localhost:3000/matches/new) | Start a new match intake. |
+| [/matches/new](http://localhost:3000/matches/new) | Check and register a source file. |
+| [/notebook](http://localhost:3000/notebook) | Record whether a cue repeated. |
 
 > The pilot is a sample, not a live scouting feed. Hosted model and voice services may charge separately.
 
@@ -73,6 +88,11 @@ Computer vision measures, deterministic analytics compute, and language models i
 | `evals` | Pilot benchmark and red-team checks |
 
 See the [product vision](docs/19-next-gen-football-os-vision.md) for planned capabilities, not deployed feature status. The [design system](docs/20-design-system-white-theme-and-motion.md) covers the white theme, motion and reduced-motion behavior.
+
+## Database (optional)
+
+Set `DATABASE_URL` and apply `db/migrations/004_web_notebook_intake.sql` to keep the notebook and intake records on the server.
+Developer MCP servers are described in [docs/21-developer-tooling.md](docs/21-developer-tooling.md).
 
 ## Local development
 
