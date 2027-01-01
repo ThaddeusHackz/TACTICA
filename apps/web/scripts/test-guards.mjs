@@ -21,6 +21,9 @@ assert.ok(unsupportedOffBall("The lack of a \u201csecond line\u201d press meant 
 assert.equal(unsupportedOffBall("The record cannot show whether there was no cover behind the presser."), null);
 assert.equal(unsupportedOffBall("Check the video: did the midfield close the passing lane?"), null);
 assert.equal(unsupportedOffBall("Drill the second presser to close the passing lane."), null);
+assert.ok(unsupportedOffBall("The second\u2011line defender failed to collapse quickly, leaving a pocket of space that the opposition exploited."));
+assert.ok(unsupportedOffBall("The press broke, leaving space that the away side exploited."));
+assert.equal(unsupportedOffBall("This would be disproved if the covering defender was late."), null);
 const bytes = (s) => new TextEncoder().encode(s);
 assert.ok("error" in identify("fake.mp4", bytes("not a video")));
 assert.equal(identify("a.mp4", bytes("\0\0\0\x18ftypisom")).kind, "video");
