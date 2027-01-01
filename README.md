@@ -2,7 +2,7 @@
 
 <p align="center"><a href="https://tactica-football-os.vercel.app"><b>Open the live site</b></a></p>
 
-<p align="center"><a href="https://tactica-football-os.vercel.app"><img src="docs/readme/landing.png" alt="TACTICA landing page: the 35:22 Away counter traced on a 3D pitch" width="85%"></a></p>
+<p align="center"><a href="https://tactica-football-os.vercel.app/replay"><img src="docs/readme/landing.png" alt="TACTICA replay: the 35:22 Away counter traced on a 3D pitch" width="85%"></a></p>
 
 <img src="apps/web/public/brand/wordmark.jpg" alt="TACTICA" width="100%" />
 
@@ -18,10 +18,12 @@ TACTICA puts match events, a 3D pitch and 19 specialist perspectives in one work
 
 | Capability | State |
 |:--|:--|
-| Landing replay of two recorded pilot windows (3D, 2D fallback, reduced motion) | Works without any key. Built from the event record, not footage. |
+| Home page with the 3D pilot pitch and specialist rooms | Works without any key. |
+| Replay of two recorded pilot windows at `/replay` (3D, 2D fallback, reduced motion) | Works without any key. Built from the event record, not footage. |
+| Player cards at `/players` and Numbers Desk at `/numbers` | Work without any key. Counted from the event record; off-ball work and minutes played are not in it. |
 | 19 specialist rooms with their first question, deliverable and review owner | Rooms open at `/agents/{id}`. Medical rooms stay locked. |
 | Ask TACTICA side guide, typed or spoken | Needs a text provider key. Voice input needs `GROQ_API_KEY`. |
-| Citation and player-spacing checks on generated answers | One retry, then the answer is withheld. These checks do not prove an answer is right. |
+| Citation, player-spacing and off-ball claim checks on generated answers | One retry, then the answer is withheld. These checks do not prove an answer is right. |
 | File intake | Checks file signature and fingerprint. Does not analyse video. |
 | Repeat-pattern notebook | Saved in the browser, or in Postgres when `DATABASE_URL` is set. |
 | Automated video analysis, live feeds, private model training | Not built. |
@@ -42,6 +44,8 @@ At **07:45**, Player 7 wins the ball. Eight passes later, at **08:08**, Player 1
 | Open locally | What to try |
 |---|---|
 | [/demo](http://localhost:3000/demo) | Inspect the pilot match on the pitch. |
+| [/players](http://localhost:3000/players) | Test a strength against its counterexample. |
+| [/numbers](http://localhost:3000/numbers) | Compare score and shot quality in a chosen window. |
 | [/agents](http://localhost:3000/agents) | Ask an attacking coach and a defensive coach about the same move. |
 | [/evidence](http://localhost:3000/evidence) | Bring a still or event record and ask what it can establish. |
 | [/matches/new](http://localhost:3000/matches/new) | Check and register a source file. |
