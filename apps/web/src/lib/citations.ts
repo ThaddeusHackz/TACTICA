@@ -58,10 +58,18 @@ export function unsupportedSpacing(text: string): string | null {
  */
 export function unsupportedOffBall(text: string): string | null {
   const claim = /\b(?:did(?:\s+not|n['\u2019]t)\s+have|lacked|(?:a\s+|the\s+)?lack\s+of|failed\s+to\s+(?:close|block|cover|track)|there\s+was\s+no|left\s+(?:unmarked|unsupported|free))\b[^.!?\n]{0,80}?\b(?:passing\s+lanes?|second[\s\u2011-]*(?:line|presser|defender)|cover(?:ing)?|midfield(?:er)?|marker|runner)\b/i;
+  const unseen = [
+    claim,
+    /\b(?:second[\s\u2010\u2011-]*line|cover(?:ing)?|supporting)[\s-]*(?:defender|presser|player|midfielder)s?\b[^.!?\n]{0,30}?\b(?:failed|did\s+not|didn['\u2019]t|was\s+(?:too\s+)?(?:slow|late)|arrived\s+late)\b/i,
+    /\bleaving\s+(?:a\s+|an\s+)?(?:pocket\s+of\s+space|pocket|gap|space)\b[^.!?\n]{0,60}?\bexploit/i,
+  ];
   const hedge = /\b(?:cannot|can['\u2019]t|not\s+(?:in|recorded|shown|known)|whether|if\s|needs?\s+video|check|verify|unknown)/i;
   for (const sentence of text.split(/(?<=[.!?])\s+|\n+/)) {
-    const hit = sentence.match(claim);
-    if (hit && !hedge.test(sentence)) return hit[0];
+    if (hedge.test(sentence)) continue;
+    for (const pattern of unseen) {
+      const hit = sentence.match(pattern);
+      if (hit) return hit[0];
+    }
   }
   return null;
 }
